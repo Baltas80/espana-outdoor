@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify generated Android/iOS native configuration before mobile builds."""
+"""Verify Android/iOS native configuration before mobile builds."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+ANDROID_BASE_APPLICATION_ID = "com.espanaoutdoors.espana_outdoors"
 EXPECTED_ANDROID_APPLICATION_ID = os.environ.get(
     "ANDROID_APPLICATION_ID", "com.espanaoutdoors.espana_outdoors"
 ).strip()
@@ -60,19 +61,17 @@ def verify_android() -> None:
         r'''(?m)^\s*applicationId(?:\s*=\s*|\s+)["']([^"']+)["']''',
         content,
     )
-    if (
-        application_id_match is None
-        or application_id_match.group(1) != EXPECTED_ANDROID_APPLICATION_ID
-    ):
-        actual = (
-            application_id_match.group(1)
-            if application_id_match is not None
-            else "<missing>"
-        )
-        raise SystemExit(
-            "Android applicationId must be "
-            f"{EXPECTED_ANDROID_APPLICATION_ID}; got {actual}."
-        )
+    actual = application_id_match.group(1) if application_id_match else "<missing>"
+    if actual != ANDROID_BASE_APPLICATION_ID:
+        raise SystemExit(f"Android base applicationId must be {ANDROID_BASE_APPLICATION_ID}; got {actual}.")
+    if 'create("production")' not in content or 'create("staging")' not in content:
+        raise SystemExit("Committed Android production/staging flavors are required.")
+    suffix_match = re.search(r'(?m)^\s*applicationIdSuffix\s*=\s*"([^"]+)"', content)
+    if not suffix_match or suffix_match.group(1) != ".iconspreview":
+        raise SystemExit("Android staging must have an isolated applicationIdSuffix.")
+    actual += suffix_match.group(1) if os.environ.get("APP_ENV") == "staging" else ""
+    if actual != EXPECTED_ANDROID_APPLICATION_ID:
+        raise SystemExit(f"Android applicationId must be {EXPECTED_ANDROID_APPLICATION_ID}; got {actual}.")
 
     gradle_properties = ROOT / "android" / "gradle.properties"
     if not gradle_properties.exists():
@@ -129,6 +128,10 @@ def verify_android() -> None:
             + ", ".join(missing_release_signing or [expected_release_selector])
         )
 
+    for artifact in ("com.mapbox.maps:android-ndk27", "com.mapbox.navigationcore:android-ndk27", "com.mapbox.common:common-ndk27"):
+        if artifact not in content:
+            raise SystemExit(f"Missing native dependency: {artifact}")
+    print("android_native_dependencies=verified")
     print("android_manifest=verified")
     print("android_permissions=verified")
     print(f"android_application_id={EXPECTED_ANDROID_APPLICATION_ID}")

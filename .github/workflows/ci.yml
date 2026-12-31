@@ -64,6 +64,7 @@ jobs:
     timeout-minutes: 75
     env:
       APP_ENV: ci
+      MAPBOX_DOWNLOADS_TOKEN: ${{ secrets.MAPBOX_DOWNLOADS_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -86,27 +87,14 @@ jobs:
           flutter-version: '3.47.5'
           channel: stable
           cache: true
-      - name: Generate mobile platform projects
-        shell: bash
-        run: |
-          set -euxo pipefail
-          cp pubspec.yaml "$RUNNER_TEMP/pubspec.yaml"
-          cp lib/main.dart "$RUNNER_TEMP/main.dart"
-          if [[ -f analysis_options.yaml ]]; then cp analysis_options.yaml "$RUNNER_TEMP/analysis_options.yaml"; fi
-          if [[ -f test/widget_test.dart ]]; then cp test/widget_test.dart "$RUNNER_TEMP/widget_test.dart"; fi
-          flutter create . --platforms=android,ios --org com.espanaoutdoors
-          cp "$RUNNER_TEMP/pubspec.yaml" pubspec.yaml
-          cp "$RUNNER_TEMP/main.dart" lib/main.dart
-          if [[ -f "$RUNNER_TEMP/analysis_options.yaml" ]]; then cp "$RUNNER_TEMP/analysis_options.yaml" analysis_options.yaml; fi
-          if [[ -f "$RUNNER_TEMP/widget_test.dart" ]]; then cp "$RUNNER_TEMP/widget_test.dart" test/widget_test.dart; fi
-      - name: Apply Android native configuration
-        run: python3 tool/configure_mobile_native.py --platform android
       - name: Verify Android native configuration
         run: python3 tool/verify_mobile_native.py --platform android
       - name: Verify CI build profile
         run: python3 tool/verify_build_profile.py --profile ci
       - name: Dependencies
-        run: flutter pub get
+        run: |
+          flutter pub get --enforce-lockfile
+          git diff --exit-code -- pubspec.lock
       - name: Map provider guard
         run: dart run tool/check_map_provider_usage.dart
       - name: Live data provider guard
@@ -133,24 +121,28 @@ jobs:
       - name: Full test suite
         run: flutter test --coverage --concurrency=1
       - name: Android release build
+        if: github.actor != 'dependabot[bot]'
         run: |
-          flutter build apk --release --dart-define=APP_ENV=ci
-          flutter build appbundle --release --dart-define=APP_ENV=ci
+          test -n "$MAPBOX_DOWNLOADS_TOKEN"
+          flutter build apk --flavor production --release --dart-define=APP_ENV=ci
+          flutter build appbundle --flavor production --release --dart-define=APP_ENV=ci
       - name: Verify Android release assets
+        if: github.actor != 'dependabot[bot]'
         shell: bash
         run: |
           set -euo pipefail
-          apk="$(find build/app/outputs/flutter-apk -maxdepth 1 -type f -name '*.apk' | head -n 1)"
-          aab="$(find build/app/outputs/bundle/release -maxdepth 1 -type f -name '*.aab' | head -n 1)"
+          apk="$(find build/app/outputs/flutter-apk -maxdepth 1 -type f -name 'app-production-release.apk' | head -n 1)"
+          aab="$(find build/app/outputs/bundle/productionRelease -maxdepth 1 -type f -name 'app-production-release.aab' | head -n 1)"
           test -n "$apk"
           test -n "$aab"
           python3 tool/verify_android_release.py --apk "$apk" --aab "$aab"
       - name: Generate Android release manifest
+        if: github.actor != 'dependabot[bot]'
         shell: bash
         run: |
           set -euo pipefail
-          apk="$(find build/app/outputs/flutter-apk -maxdepth 1 -type f -name '*.apk' | head -n 1)"
-          aab="$(find build/app/outputs/bundle/release -maxdepth 1 -type f -name '*.aab' | head -n 1)"
+          apk="$(find build/app/outputs/flutter-apk -maxdepth 1 -type f -name 'app-production-release.apk' | head -n 1)"
+          aab="$(find build/app/outputs/bundle/productionRelease -maxdepth 1 -type f -name 'app-production-release.aab' | head -n 1)"
           test -n "$apk"
           test -n "$aab"
           flutter_version="$(flutter --version | head -n 1)"
@@ -171,12 +163,13 @@ jobs:
             echo "aab_sha256=$(sha256sum "$aab" | cut -d ' ' -f1)"
           } > build/android-release-manifest.txt
       - name: Upload Android build artifacts
+        if: github.actor != 'dependabot[bot]'
         uses: actions/upload-artifact@v7.0.0
         with:
           name: android-release
           path: |
-            build/app/outputs/flutter-apk/*.apk
-            build/app/outputs/bundle/release/*.aab
+            build/app/outputs/flutter-apk/app-production-release.apk
+            build/app/outputs/bundle/productionRelease/app-production-release.aab
             build/android-release-manifest.txt
       - name: Upload coverage
         uses: actions/upload-artifact@v7.0.0
