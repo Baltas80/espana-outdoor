@@ -37,6 +37,9 @@ dependencyResolutionManagement {
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
     id("com.android.application") version "9.1.0" apply false
+    // Resolve a compatible KGP on the classpath for AGP built-in Kotlin and Flutter 3.47.
+    // Do not apply the legacy Kotlin Android plugin to the app module.
+    id("org.jetbrains.kotlin.android") version "2.4.10" apply false
 }
 
 include(":app")
