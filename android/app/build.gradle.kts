@@ -1,9 +1,9 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// ESPANA_OUTDOOR_RELEASE_SIGNING
 val releaseStoreFilePath = System.getenv("ANDROID_RELEASE_STORE_FILE")?.trim()?.takeIf { it.isNotEmpty() }
 val releaseStorePassword = System.getenv("ANDROID_RELEASE_STORE_PASSWORD")
 val releaseKeyAlias = System.getenv("ANDROID_RELEASE_KEY_ALIAS")?.trim()?.takeIf { it.isNotEmpty() }
@@ -21,6 +21,17 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    flavorDimensions += "environment"
+    productFlavors {
+        create("staging") {
+            dimension = "environment"
+            applicationIdSuffix = ".iconspreview"
+        }
+        create("production") {
+            dimension = "environment"
+        }
     }
 
     defaultConfig {
@@ -45,7 +56,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName(if (releaseSigningConfigured) "release" else "debug")
+            signingConfig = if (releaseSigningConfigured) { signingConfigs.getByName("release") } else { signingConfigs.getByName("debug") }
         }
     }
 }

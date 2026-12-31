@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard Android staging against flutter create replacing the committed Pub lockfile."""
+"""Guard committed Android sources and lockfile, plus staging artifact provenance."""
 
 from pathlib import Path
 
@@ -7,24 +7,19 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "staging-android.yml"
 source = WORKFLOW.read_text(encoding="utf-8")
 
-generate = source.split("- name: Generate Android project", 1)[1].split(
-    "- name: Apply Android native configuration", 1
-)[0]
+for file in ("staging-android.yml", "ci.yml", "release-candidate.yml"):
+    text = (ROOT / ".github" / "workflows" / file).read_text(encoding="utf-8")
+    if "--platforms=android" in text or "configure_mobile_native.py --platform android" in text:
+        raise SystemExit(f"{file} must not regenerate or rewrite committed Android sources.")
 dependencies = source.split("- name: Resolve dependencies from committed lockfile", 1)[1].split(
     "- name: Analyze and test", 1
 )[0]
-
-save = 'cp pubspec.lock "$RUNNER_TEMP/pubspec.lock"'
-restore = 'cp "$RUNNER_TEMP/pubspec.lock" pubspec.lock'
-if save not in generate:
-    raise SystemExit("Android project generation must preserve the committed pubspec.lock before flutter create.")
-if restore not in generate:
-    raise SystemExit("Android project generation must restore the committed pubspec.lock after flutter create.")
-if generate.index(save) > generate.index("flutter create ."):
-    raise SystemExit("The lockfile must be saved before flutter create can overwrite it.")
-if generate.index(restore) < generate.index("flutter create ."):
-    raise SystemExit("The lockfile must be restored after flutter create.")
-
+if "flutter build apk --flavor staging --release" not in source:
+    raise SystemExit("Staging must build its own isolated flavor.")
+if 'test "$application_id" = "$ANDROID_APPLICATION_ID"' not in source:
+    raise SystemExit("Staging must verify the expected APK package ID.")
+if "app-staging-release.apk" not in source:
+    raise SystemExit("Staging must use its flavor-specific artifact.")
 if "flutter pub get --enforce-lockfile" not in dependencies:
     raise SystemExit("Staging must resolve dependencies strictly from the committed lockfile.")
 if "git diff --exit-code -- pubspec.lock" not in dependencies:
@@ -61,8 +56,7 @@ if "refresh-pub-lockfile:" in source:
 if "permissions:\n  contents: write" in source:
     raise SystemExit("Android staging must not request repository write permission.")
 
-print("staging_lockfile_saved_before_flutter_create=true")
-print("staging_lockfile_restored_after_flutter_create=true")
+print("android_native_project_not_regenerated=true")
 print("staging_dependencies_use_enforced_lockfile=true")
 print("staging_lockfile_immutability_checked=true")
 print("staging_apk_manifest_has_hash_and_source_commit=true")
