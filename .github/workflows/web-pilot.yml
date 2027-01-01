@@ -26,6 +26,13 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Verify browser script syntax
         run: node --check src/site.js
+      - name: Build noncommercial editorial preview
+        run: python3 editorial_preview.py --output "$RUNNER_TEMP/editorial-preview"
+      - name: Upload noncommercial preview (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: espana-outdoor-editorial-preview
+          path: ${{ runner.temp }}/editorial-preview
       - name: Verify public-build lock
         shell: bash
         run: |
