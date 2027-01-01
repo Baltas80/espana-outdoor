@@ -3,7 +3,7 @@
 from pathlib import Path
 import json, html, re, shutil, argparse
 ROOT=Path(__file__).parent
-DATA=json.loads((ROOT/'src/catalog.json').read_text())
+DATA=json.loads((ROOT/'src/catalog.json').read_text(encoding='utf-8'))
 D=ROOT/'dist'
 GUIDES=DATA['guides']
 OPS=DATA['operators']
