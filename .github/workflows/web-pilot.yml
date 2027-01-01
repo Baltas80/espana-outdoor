@@ -1,0 +1,40 @@
+name: España Outdoor web pilot validation
+
+on:
+  push:
+    branches:
+      - web/pilot-2027
+    paths:
+      - 'web-pilot/**'
+      - '.github/workflows/web-pilot.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  web-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web-pilot
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Build private preview
+        run: python3 build.py
+      - name: Verify static website
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify browser script syntax
+        run: node --check src/site.js
+      - name: Verify public-build lock
+        shell: bash
+        run: |
+          if python3 build.py --public; then
+            echo "Production must remain locked before review"
+            exit 1
+          fi
+      - name: Upload preview artifact (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: espana-outdoor-web-pilot-preview
+          path: web-pilot/dist
