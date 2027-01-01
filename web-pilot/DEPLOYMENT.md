@@ -12,3 +12,10 @@ The pilot is built with `python3 web-pilot/build.py` and outputs `web-pilot/dist
 - Verify the live HTTPS domain, representative guide links, mobile layout, accessibility, search, data handling, no unwanted tracking and indexability. Roll back to the existing legacy deployment on material failure.
 
 The pilot has no checkout and no actual affiliate tracking. Direct external links only. No public deployment has occurred.
+
+## Estrategia de publicación exclusivamente web (preparación)
+
+La acción existente Deploy España Outdoor Web ya tiene workflow_dispatch en main y despliegue en el entorno github-pages. Una vez aprobada y completada la versión pública se puede preparar una variante del mismo workflow en web/pilot-2027 que solo construya la salida web, copie el CNAME actual, ejecute las pruebas y despliegue mediante actions/deploy-pages. Despachar manualmente esa variante desde la rama web solo si GitHub Pages y la protección del entorno autorizan esa rama; no modificar protecciones ni la configuración de main sin aprobación. Si la protección solo admite main, estudiar una estrategia independiente de despliegue que conserve DNS y evite CI móvil, o solicitar autorización para una excepción específica. No ejecutar el despliegue hasta comprobar identificación/titular, correo y condiciones, consentimiento, canonical, sitemap y robots, y verificar rollback a la versión anterior. Los datos personales de configuración no deben guardarse en el repositorio público.
+
+La rama de pruebas debe seguir siendo solo web y seguir bloqueando --public hasta que se complete la configuración de producción. No cambiar main, la app, servicios ni workflows móviles.
+

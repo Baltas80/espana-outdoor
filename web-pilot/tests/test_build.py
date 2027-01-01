@@ -39,4 +39,34 @@ class Tests(unittest.TestCase):
         for f in DIST.rglob('*.html'):
             self.assertNotIn('<form',f.read_text(encoding='utf-8'))
             self.assertNotIn('google-analytics.com',f.read_text(encoding='utf-8'))
+    def test_public_directory(self):
+        data=json.loads((ROOT/'src/rta-directory.json').read_text(encoding='utf-8'))
+        records=data['records']
+        self.assertGreater(len(records),6000)
+        self.assertEqual(len({r['registration'] for r in records}),len(records))
+        self.assertEqual({k for r in records for k in r},{'name','registration','municipality','province','category'})
+        self.assertEqual({r['province'] for r in records},{'Córdoba','Málaga'})
+        self.assertEqual(len(data['coverage']),26)
+        self.assertTrue(all(x['status']=='complete' for x in data['coverage']))
+        self.assertEqual(sum(r['eligible'] for r in data['coverage']),len(records))
+        self.assertTrue((DIST/'assets/rta-directory.json').is_file())
+    def test_municipalities(self):
+        data=json.loads((ROOT/'src/municipalities.json').read_text(encoding='utf-8'))
+        rows=data['records']
+        self.assertEqual(len(rows),8132)
+        self.assertEqual(len({r['code'] for r in rows}),len(rows))
+        self.assertEqual(sum(r['province']=='14' for r in rows),77)
+        self.assertEqual(sum(r['province']=='29' for r in rows),103)
+        self.assertEqual({r['province'] for r in rows},{f'{i:02}' for i in range(1,53)})
+        self.assertTrue((DIST/'assets/municipalities.json').is_file())
+    def test_photo_licenses_and_build(self):
+        photos=json.loads((ROOT/'src/photos.json').read_text(encoding='utf-8-sig'))
+        self.assertEqual(len(photos),11)
+        credits=(DIST/'creditos.html').read_text(encoding='utf-8')
+        for slug,meta in photos.items():
+            src=ROOT/'src/photos'/f'{slug}.jpg'
+            self.assertTrue(src.read_bytes().startswith(b'\xff\xd8'))
+            self.assertEqual(src.read_bytes(),(DIST/'assets/photos'/f'{slug}.jpg').read_bytes())
+            self.assertTrue(meta[1] and meta[2].startswith('https://commons.wikimedia.org/'))
+            self.assertIn(f'id="{slug}"',credits)
 if __name__=='__main__':unittest.main()
