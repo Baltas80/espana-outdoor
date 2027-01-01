@@ -1,10 +1,12 @@
 name: Deploy España Outdoor Web
 
 on:
+  workflow_dispatch:
   push:
     branches:
-      - main
-  workflow_dispatch:
+      - web/pilot-2027
+    paths:
+      - web-pilot/PUBLISH_REQUEST
 
 permissions:
   contents: read
@@ -12,48 +14,54 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/web/pilot-2027'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout web-only release ref
         uses: actions/checkout@v7.0.1
-
+      - name: Build and verify private candidate
+        working-directory: web-pilot
+        run: |
+          python3 build.py
+          python3 -m unittest discover -s tests -v
+          node --check src/site.js
+      - name: Build approved public website
+        working-directory: web-pilot
+        env:
+          EO_LEGAL_NAME: ${{ secrets.EO_LEGAL_NAME }}
+          EO_LEGAL_TAX_ID: ${{ secrets.EO_LEGAL_TAX_ID }}
+          EO_LEGAL_ADDRESS: ${{ secrets.EO_LEGAL_ADDRESS }}
+          EO_LEGAL_REGISTRATION: ${{ secrets.EO_LEGAL_REGISTRATION }}
+          EO_CONTACT_EMAIL: ${{ vars.EO_CONTACT_EMAIL }}
+          EO_CONTACT_VERIFIED: ${{ vars.EO_CONTACT_VERIFIED }}
+          EO_LEGAL_APPROVED: ${{ vars.EO_LEGAL_APPROVED }}
+        run: python3 release.py
+      - name: Validate GitHub Pages custom domain
+        working-directory: web-pilot
+        run: |
+          test "$(cat public-dist/CNAME)" = espanaoutdoor.es
+          test -s public-dist/aviso-legal.html
+          test -s public-dist/sitemap.xml
+          test -s public-dist/index.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6.0.0
-
-      - name: Inject public Shopify Storefront configuration
-        env:
-          SHOPIFY_STOREFRONT_PUBLIC_TOKEN: ${{ vars.SHOPIFY_STOREFRONT_PUBLIC_TOKEN }}
-        run: |
-          printf 'window.ESPANA_OUTDOOR_SHOPIFY_STOREFRONT_TOKEN=%s;\n' "$(python3 -c 'import json,os; print(json.dumps(os.environ["SHOPIFY_STOREFRONT_PUBLIC_TOKEN"]))')" > site/shopify-config.js
-
-      - name: Build official route catalog
-        run: python3 scripts/build-route-catalog.py
-
-      - name: Sync MITECO open-data catalog
-        run: python3 scripts/build-miteco-catalog.py
-
-      - name: Upload web artifact
+      - name: Upload approved web release
         id: upload_pages
-        # deploy-pages@v5.0.1 currently uses @actions/artifact 2.x; keep the
-        # Pages uploader on upload-artifact v4 until the deploy action updates
-        # its artifact client to the v7 protocol.
         uses: actions/upload-pages-artifact@v4.0.0
         with:
-          path: "./site"
-
-      - name: Verify Pages artifact upload output
+          path: ./web-pilot/public-dist
+      - name: Verify Pages artifact
         env:
           PAGES_ARTIFACT_ID: ${{ steps.upload_pages.outputs.artifact_id }}
         run: test -n "$PAGES_ARTIFACT_ID"
-
-      - name: Deploy to GitHub Pages
+      - name: Deploy exclusively web
         id: deployment
         uses: actions/deploy-pages@v5.0.1
