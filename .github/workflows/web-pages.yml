@@ -18,7 +18,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify-pages-policy:
+    if: github.ref == 'refs/heads/web/pilot-2027'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: python3 web-pilot/check_pages_policy.py
   deploy:
+    needs: verify-pages-policy
     if: github.ref == 'refs/heads/web/pilot-2027'
     environment:
       name: github-pages
@@ -33,6 +40,10 @@ jobs:
           python3 build.py
           python3 -m unittest discover -s tests -v
           node --check src/site.js
+          node --test tests/legacy-route.test.cjs
+      - name: Preserve published route bookmarks
+        working-directory: web-pilot
+        run: python3 legacy_catalog.py "$RUNNER_TEMP/eo-legacy-routes.json"
       - name: Build approved public website
         working-directory: web-pilot
         env:
@@ -43,7 +54,7 @@ jobs:
           EO_CONTACT_EMAIL: ${{ vars.EO_CONTACT_EMAIL }}
           EO_CONTACT_VERIFIED: ${{ vars.EO_CONTACT_VERIFIED }}
           EO_LEGAL_APPROVED: ${{ vars.EO_LEGAL_APPROVED }}
-        run: python3 release.py
+        run: python3 release.py --legacy-catalog "$RUNNER_TEMP/eo-legacy-routes.json"
       - name: Validate GitHub Pages custom domain
         working-directory: web-pilot
         run: |

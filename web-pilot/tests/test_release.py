@@ -1,8 +1,9 @@
-import os, tempfile, unittest, pathlib, xml.etree.ElementTree as ET
+import os, tempfile, unittest, pathlib, json, xml.etree.ElementTree as ET
 import sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import release
+import check_pages_policy
 class ReleaseTests(unittest.TestCase):
     def test_requires_explicit_legal_and_contact_review(self):
         with self.assertRaises(ValueError):
@@ -13,7 +14,13 @@ class ReleaseTests(unittest.TestCase):
         env={"EO_LEGAL_NAME":"Example Test Only","EO_LEGAL_TAX_ID":"TEST000000","EO_LEGAL_ADDRESS":"Synthetic address for test, Spain","EO_CONTACT_EMAIL":"test@example.invalid","EO_LEGAL_APPROVED":"yes","EO_CONTACT_VERIFIED":"yes"}
         with tempfile.TemporaryDirectory() as tmp:
             out=pathlib.Path(tmp)/"public"
-            release.release(out,env)
+            fixture=pathlib.Path(tmp)/"routes.json"
+            fixture.write_text(json.dumps({"routes":[{"id":"pr-mu-57","name":"Ruta de prueba"}],"sources":[{"name":"Fuente de prueba"}]}),encoding="utf-8")
+            release.release(out,env,legacy_catalog_path=fixture,min_legacy_routes=1)
+            self.assertEqual((out/'data'/'routes-catalog.json').read_bytes(),fixture.read_bytes())
+            self.assertIn('id="legacy-route"',(out/'ruta.html').read_text(encoding='utf-8'))
+            self.assertTrue((out/'legacy-route.js').exists())
+            self.assertIn('mailto:test@example.invalid',(out/'municipios.html').read_text(encoding='utf-8'))
             self.assertEqual((out/'CNAME').read_text(encoding='utf-8').strip(),"espanaoutdoor.es")
             self.assertIn('Allow: /',(out/'robots.txt').read_text(encoding='utf-8'))
             self.assertIn('https://espanaoutdoor.es/sitemap.xml',(out/'robots.txt').read_text(encoding='utf-8'))
@@ -28,4 +35,18 @@ class ReleaseTests(unittest.TestCase):
             self.assertNotIn('Example Test Only',(ROOT/'dist'/'index.html').read_text(encoding='utf-8'))
             tree=ET.parse(out/'sitemap.xml')
             self.assertTrue(all(x.text.startswith('https://espanaoutdoor.es/') for x in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')))
+    def test_exact_pages_branch_rule(self):
+        env={"deployment_branch_policy":{"custom_branch_policies":True,"protected_branches":False}}
+        correct={"total_count":1,"branch_policies":[{"name":"web/pilot-2027","type":"branch"}]}
+        check_pages_policy.validate(env,correct)
+        for rules in [[], [{"name":"main","type":"branch"}], [{"name":"web/*","type":"branch"}], [{"name":"web/pilot-2027","type":"branch"},{"name":"main","type":"branch"}]]:
+            with self.assertRaises(ValueError):
+                check_pages_policy.validate(env,{"total_count":len(rules),"branch_policies":rules})
+    def test_reject_incomplete_or_duplicate_catalog(self):
+        from legacy_catalog import read_index
+        with tempfile.TemporaryDirectory() as tmp:
+            p=pathlib.Path(tmp)/"index.json"
+            p.write_text(json.dumps({"routes":[{"id":"a","name":"A"},{"id":"a","name":"B"}],"sources":[{}]}),encoding="utf-8")
+            with self.assertRaises(ValueError):
+                read_index(p,1)
 if __name__=="__main__":unittest.main()

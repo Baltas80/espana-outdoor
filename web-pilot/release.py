@@ -16,6 +16,7 @@ import tempfile
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 import build
+import legacy_catalog
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://espanaoutdoor.es"
@@ -78,8 +79,11 @@ LEGACY = {
     "carrito.html":("Tienda no disponible","En esta versión no hay carrito ni sistema de pago.","/equipamiento.html"),
     "app.html":("España Outdoor Web","El nuevo portal web se puede utilizar sin instalar la aplicación móvil.","/"),
 }
-def release(output, env=None):
+def release(output, env=None, *, legacy_catalog_path=None, min_legacy_routes=legacy_catalog.MIN_LIVE_ROUTES):
     cfg = load_config(env)
+    if legacy_catalog_path is None:
+        raise ValueError("Previous public route catalog is required")
+    legacy_catalog.read_index(legacy_catalog_path, min_legacy_routes)
     out = Path(output).resolve()
     if out.exists():
         raise ValueError("Output directory already exists; choose an empty new location")
@@ -98,6 +102,13 @@ def release(output, env=None):
         for file,(title,desc,href) in LEGACY.items():
             body=f'<h1>{html.escape(title)}</h1><p class="reading">{html.escape(desc)}</p><a class="btn" href="{html.escape(href, quote=True)}">Abrir el nuevo portal</a>'
             (target/file).write_text(page(title,desc,body),encoding="utf-8")
+        # Retain exact old bookmark IDs; no GPS or checkout functionality.
+        data_dir = target/"data"
+        data_dir.mkdir(exist_ok=True)
+        shutil.copyfile(legacy_catalog_path, data_dir/"routes-catalog.json")
+        shutil.copyfile(ROOT/"legacy-route.js", target/"legacy-route.js")
+        route_body = '<h1>Ficha de ruta</h1><p id="route-status" role="status">Cargando la ficha de referencia…</p><section id="legacy-route"></section><p><a class="btn" href="/#explorar">Explorar las nuevas guías</a></p><script src="/legacy-route.js" defer></script>'
+        (target/"ruta.html").write_text(page("Ficha de ruta", "Consulta del catálogo anterior y sus fuentes oficiales.", route_body), encoding="utf-8")
         professional = target/"profesionales.html"
         s=professional.read_text(encoding="utf-8")
         s=replace_once(s, "el canal de recepción está pendiente de verificación.", "puede solicitar información también por correo.")
@@ -137,9 +148,10 @@ def release(output, env=None):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--output",default=str(ROOT/"public-dist"))
+    parser.add_argument("--legacy-catalog", required=True)
     args=parser.parse_args()
     try:
-        release(args.output)
+        release(args.output, legacy_catalog_path=args.legacy_catalog)
     except ValueError as exc:
         raise SystemExit(str(exc))
 if __name__=="__main__":
