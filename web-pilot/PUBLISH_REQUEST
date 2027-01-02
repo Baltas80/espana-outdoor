@@ -1,2 +1,3 @@
 Approved public commercial pilot release, 2027-01-02.
 Verified web-only environment configuration. Preserve legacy site and mobile application.
+2027-01-02 security update: validated strict CSP, referrer policy and pinned legacy catalogue integrity.
