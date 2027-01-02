@@ -132,7 +132,10 @@ def release(output, env=None, *, legacy_catalog_path=None, min_legacy_routes=leg
         for f in sorted(target.rglob("*.html")):
             rel=f.relative_to(target).as_posix()
             is_index=rel not in LEGACY and rel!="404.html"
-            canonical=ORIGIN+("/" if rel=="index.html" else "/"+rel)
+            canonical_path = "/" if rel=="index.html" else "/"+rel
+            if cfg["hosting"] == "cloudflare" and canonical_path.endswith(".html"):
+                canonical_path = canonical_path[:-5]  # Pages canonicalizes .html to the clean URL.
+            canonical=ORIGIN+canonical_path
             s=f.read_text(encoding="utf-8")
             if is_index:
                 s=replace_once(s,'<meta name="robots" content="noindex,nofollow">',f'<meta name="robots" content="index,follow"><link rel="canonical" href="{canonical}">')

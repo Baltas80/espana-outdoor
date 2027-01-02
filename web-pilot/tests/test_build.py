@@ -40,6 +40,7 @@ class Tests(unittest.TestCase):
             self.assertNotIn("unsafe-eval",p.csp[0],f)
             self.assertEqual(p.referrer,["no-referrer"],f)
         self.assertIn("X-Frame-Options: DENY",(DIST/"_headers").read_text(encoding="utf-8"))
+        self.assertIn("Strict-Transport-Security: max-age=31536000",(DIST/"_headers").read_text(encoding="utf-8"))
     def test_inventory(self):
         data=json.loads((ROOT/'src/catalog.json').read_text(encoding='utf-8'))
         self.assertEqual(len(data['guides']),27)

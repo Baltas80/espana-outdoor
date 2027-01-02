@@ -55,6 +55,17 @@ class ReleaseTests(unittest.TestCase):
             cloudflare_release.cloudflare_environment(dict(env, CF_PAGES_BRANCH="main"))
         with self.assertRaises(ValueError):
             release.load_config(dict(env, EO_HOST_PROVIDER="unverified"))
+    def test_cloudflare_canonical_matches_clean_urls(self):
+        env={"EO_LEGAL_NAME":"Example Test Only","EO_LEGAL_TAX_ID":"TEST000000","EO_LEGAL_ADDRESS":"Synthetic address for test, Spain","EO_CONTACT_EMAIL":"test@example.invalid","EO_LEGAL_APPROVED":"yes","EO_CONTACT_VERIFIED":"yes","EO_HOST_PROVIDER":"cloudflare"}
+        with tempfile.TemporaryDirectory() as tmp:
+            out=pathlib.Path(tmp)/"public"
+            fixture=pathlib.Path(tmp)/"routes.json"
+            fixture.write_text(json.dumps({"routes":[{"id":"pr-mu-57","name":"Ruta de prueba"}],"sources":[{"name":"Source"}]}),encoding="utf-8")
+            release.release(out,env,legacy_catalog_path=fixture,min_legacy_routes=1,expected_legacy_sha256=None)
+            self.assertIn('rel="canonical" href="https://espanaoutdoor.es/empresas"',(out/"empresas.html").read_text(encoding="utf-8"))
+            self.assertIn('https://espanaoutdoor.es/empresas</',(out/"sitemap.xml").read_text(encoding="utf-8"))
+            self.assertIn('Strict-Transport-Security: max-age=31536000',(out/"_headers").read_text(encoding="utf-8"))
+            self.assertTrue((out/"ruta.html").exists())
     def test_exact_pages_branch_rule(self):
         env={"deployment_branch_policy":{"custom_branch_policies":True,"protected_branches":False}}
         correct={"total_count":1,"branch_policies":[{"name":"web/pilot-2027","type":"branch"}]}

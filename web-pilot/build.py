@@ -147,6 +147,6 @@ def main():
     write('privacidad.html',page('Privacidad y condiciones del piloto','Información de la versión privada de validación.',privacy))
     write('404.html',page('Página no encontrada','Regresa al catálogo de guías.','<article class="article"><h1>No encontramos ese camino.</h1><p>Vuelve al catálogo y elige una nueva escapada.</p><a class="btn" href="/">Volver al inicio</a></article>'))
     write('robots.txt','User-agent: *\nDisallow: /\n')
-    write('_headers','/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Content-Security-Policy: '+CSP+"; frame-ancestors 'none'\n")
+    write('_headers','/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Strict-Transport-Security: max-age=31536000\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Content-Security-Policy: '+CSP+"; frame-ancestors 'none'\n")
     print(f'Build: {len(GUIDES)} guides, {len(OPS)} editorial operator listings, {len(list(D.rglob("*.html")))} HTML pages')
 if __name__=='__main__':main()
