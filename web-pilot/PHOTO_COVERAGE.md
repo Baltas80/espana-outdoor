@@ -13,3 +13,5 @@ Cuarta tanda: La Tiñosa (Cueva del Morrión) y El Bosque (río Majaceite). HTTP
 Quinta tanda: Valle del Dílar y Jardín Botánico Torre del Vinagre. HTTP 429 al descargar El Robledo; 20 de 27 guías cubiertas.
 
 Sexta tanda: Jardín Botánico El Robledo y mirador El Cochino (sendero El Cerrado). HTTP 429 al descargar El Laderón; 22 de 27 guías cubiertas.
+
+Séptima tanda: paisaje histórico desde El Laderón (Sierra Abrevia), paisaje desde el castillo de Aracena (extremo del itinerario) y naturaleza junto al Camino de Vuelcacarretas (Amanita muscaria, tóxica). 25 de 27 guías cubiertas; Piedra Gorda y Yunquera–Los Sauces aún pendientes por derechos de imagen.
