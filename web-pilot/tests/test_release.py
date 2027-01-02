@@ -66,6 +66,9 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn('https://espanaoutdoor.es/empresas</',(out/"sitemap.xml").read_text(encoding="utf-8"))
             self.assertIn('Strict-Transport-Security: max-age=31536000',(out/"_headers").read_text(encoding="utf-8"))
             self.assertTrue((out/"ruta.html").exists())
+            self.assertIn('property="og:url" content="https://espanaoutdoor.es/empresas"',(out/"empresas.html").read_text(encoding='utf-8'))
+            self.assertIn('id="mailRequest"',(out/"profesionales.html").read_text(encoding='utf-8'))
+            self.assertIn('data-contact="test@example.invalid"',(out/"municipios.html").read_text(encoding='utf-8'))
     def test_exact_pages_branch_rule(self):
         env={"deployment_branch_policy":{"custom_branch_policies":True,"protected_branches":False}}
         correct={"total_count":1,"branch_policies":[{"name":"web/pilot-2027","type":"branch"}]}

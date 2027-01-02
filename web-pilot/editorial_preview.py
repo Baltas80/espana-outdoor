@@ -37,13 +37,14 @@ def editorial(output):
     start = s.index('<section class="section"><div class="wrap"><div class="eyebrow">Construimos destinos juntos</div>')
     end = s.index('</section>', start)+len('</section>')
     s = s[:start]+s[end:]
+    s = re.sub(r'<section class="partner-strip" data-commercial="true">.*?</section>', "", s, count=1, flags=re.S)
     write(home, s)
     rural = out/"turismo-rural.html"
     write(rural, required_replace(rural.read_text(encoding="utf-8"), '<p><a class="btn ghost" href="/profesionales.html">Incorporar o destacar mi alojamiento</a></p>', ""))
     muni = out/"municipios.html"
     s = muni.read_text(encoding="utf-8")
     start = s.index('<h1>España Outdoor para municipios rurales</h1>')
-    stop = s.index('<section class="planbox"><h2>Cobertura municipal nacional</h2>', start)
+    stop = s.index('<section class="planbox" id="inventario-municipal"><h2>Cobertura municipal nacional</h2>', start)
     # This alternative cannot receive sponsorship or municipal business.
     s = s[:start]+'<h1>Pueblos y municipios de España</h1><p class="reading">Inventario de municipios y fuentes públicas para descubrir el patrimonio, los paisajes y las actividades de cada territorio.</p>'+s[stop:]
     s = s.replace("Municipios y colaboración territorial","Pueblos y municipios")
@@ -58,7 +59,7 @@ def editorial(output):
     # Remove sales paths from every navigation/footer; no request panel is rendered.
     for f in out.rglob("*.html"):
         s = f.read_text(encoding="utf-8")
-        s = s.replace('<a class="btn ghost" href="/profesionales.html">Para profesionales</a>','<a class="btn ghost" href="/equipamiento.html">Prepara tu salida</a>')
+        s = s.replace('<a class="btn nav-cta" href="/profesionales.html">Para profesionales</a>','<a class="btn nav-cta" href="/equipamiento.html">Prepara tu salida</a>')
         s = s.replace('<a href="/profesionales.html">Profesionales</a><br>', '')
         s = s.replace("Ayuntamientos y entidades","Pueblos y municipios")
         s = s.replace("Privacidad y condiciones de la vista piloto","Privacidad de la vista editorial")

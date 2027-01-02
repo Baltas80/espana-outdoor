@@ -118,12 +118,20 @@ def release(output, env=None, *, legacy_catalog_path=None, min_legacy_routes=leg
         (target/"ruta.html").write_text(page("Ficha de ruta", "Consulta del catálogo anterior y sus fuentes oficiales.", route_body), encoding="utf-8")
         professional = target/"profesionales.html"
         s=professional.read_text(encoding="utf-8")
-        s=replace_once(s, "el canal de recepción está pendiente de verificación.", "puede solicitar información también por correo.")
+        s=replace_once(s, "el canal de recepción está pendiente de verificación.", "puedes solicitar información también por correo.")
         s=replace_once(s, '<a class="btn ghost" href="/empresas.html">Ver el directorio editorial</a>',f'<div class="heroactions"><a class="btn" href="{mail_link(cfg["email"], "Información sobre el pack profesional")}">Solicitar información</a><a class="btn ghost" href="/empresas.html">Ver el directorio editorial</a></div>')
+        draft_button='<button class="btn" type="button" id="downloadRequest">'
+        mail_button=f'<div class="request-actions"><button class="btn" type="button" id="mailRequest" data-contact="{html.escape(cfg["email"],quote=True)}">Abrir consulta por correo</button><button class="btn ghost" type="button" id="downloadRequest">'
+        s=replace_once(s,draft_button,mail_button)
+        s=replace_once(s,'Descargar borrador de solicitud</button>','Descargar borrador de solicitud</button></div>')
         professional.write_text(s,encoding="utf-8")
         municipal=target/"municipios.html"
         s=municipal.read_text(encoding="utf-8").replace("En esta vista privada no se transmite ni almacena información fuera de este dispositivo.","El borrador no transmite ni almacena información fuera de este dispositivo.")
         s=replace_once(s,'<h2>Fuentes para una cobertura rigurosa</h2>',f'<p><a class="btn" href="{mail_link(cfg["email"], "Colaboración institucional")}">Contactar para colaborar</a></p><h2>Fuentes para una cobertura rigurosa</h2>')
+        draft_button='<button class="btn" id="downloadRequest" type="button">'
+        mail_button=f'<div class="request-actions"><button class="btn" type="button" id="mailRequest" data-contact="{html.escape(cfg["email"],quote=True)}">Abrir consulta por correo</button><button class="btn ghost" id="downloadRequest" type="button">'
+        s=replace_once(s,draft_button,mail_button)
+        s=replace_once(s,'Descargar borrador de propuesta</button>','Descargar borrador de propuesta</button></div>')
         municipal.write_text(s,encoding="utf-8")
         business=target/"empresas.html"
         s=business.read_text(encoding="utf-8").replace("No se cobran comisiones ni se procesan reservas en esta vista privada.","No se cobran comisiones ni se procesan reservas en el portal.")
@@ -140,7 +148,19 @@ def release(output, env=None, *, legacy_catalog_path=None, min_legacy_routes=leg
             if is_index:
                 s=replace_once(s,'<meta name="robots" content="noindex,nofollow">',f'<meta name="robots" content="index,follow"><link rel="canonical" href="{canonical}">')
                 index_pages.append(canonical)
+                title_match=re.search(r'<title>(.*?)</title>',s)
+                desc_match=re.search(r'<meta name="description" content="([^"]*)">',s)
+                title=title_match.group(1) if title_match else "España Outdoor"
+                desc=desc_match.group(1) if desc_match else "Descubre Andalucía"
+                image="caminito"
+                if rel.startswith("guias/"):
+                    slug=Path(rel).stem
+                    if build.PHOTO_KEYS.get(slug) in build.PHOTOS:image=build.PHOTO_KEYS[slug]
+                social=f'<meta property="og:type" content="{"article" if rel.startswith("guias/") else "website"}"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="España Outdoor"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{ORIGIN}/assets/photos/{image}.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{ORIGIN}/assets/photos/{image}.jpg">'
+                s=replace_once(s,"</head>",social+"</head>")
             s=replace_once(s,'<a href="/privacidad.html">Privacidad y condiciones de la vista piloto</a>', '<a href="/contacto.html">Contacto</a><br><a href="/aviso-legal.html">Aviso legal</a><br><a href="/privacidad.html">Privacidad</a>')
+            if cfg["hosting"]=="cloudflare":
+                s=re.sub(r'href="(/[^"#?]+)\.html(?=[?#"])',r'href="\1',s)
             f.write_text(s,encoding="utf-8")
         (target/"CNAME").write_text("espanaoutdoor.es\n",encoding="utf-8")
         (target/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+ORIGIN+"/sitemap.xml\n",encoding="utf-8")

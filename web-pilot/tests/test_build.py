@@ -95,6 +95,11 @@ class Tests(unittest.TestCase):
             self.assertLessEqual(row['eligible'],row['returned'])
         self.assertEqual(sum(r['eligible'] for r in data['coverage']),len(records))
         self.assertTrue((DIST/'assets/rta-directory.json').is_file())
+        active=json.loads((DIST/'assets/active-directory.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(active['records']),92)
+        self.assertEqual({r['category'] for r in active['records']},{'Empresa de turismo activo'})
+        self.assertEqual({r['province'] for r in active['records']},PROVINCES)
+        self.assertIn('data-source="active-directory.json"',(DIST/'empresas.html').read_text(encoding='utf-8'))
     def test_municipalities(self):
         data=json.loads((ROOT/'src/municipalities.json').read_text(encoding='utf-8'))
         rows=data['records']
@@ -108,7 +113,7 @@ class Tests(unittest.TestCase):
         self.assertTrue((DIST/'assets/municipalities.json').is_file())
     def test_photo_licenses_and_build(self):
         photos=json.loads((ROOT/'src/photos.json').read_text(encoding='utf-8-sig'))
-        self.assertEqual(len(photos),11)
+        self.assertEqual(len(photos),13)
         credits=(DIST/'creditos.html').read_text(encoding='utf-8')
         for slug,meta in photos.items():
             src=ROOT/'src/photos'/f'{slug}.jpg'

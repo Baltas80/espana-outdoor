@@ -1,42 +1,573 @@
 {
   "reviewed": "2027-01-01",
   "guides": [
-    {"slug":"sierras-subbeticas","title":"Sierras Subbéticas: un fin de semana entre caliza y olivos","province":"Córdoba","place":"Cabra · Zuheros · Priego","kind":"Escapadas","level":"A tu ritmo","theme":"hills","teaser":"Pueblos blancos, miradores y el paisaje kárstico de un geoparque.","lead":"Haz base en uno de los pueblos de la Subbética y dedica una jornada a sus cascos antiguos y otra a un sendero señalizado. El parque reúne formaciones calizas, olivar y manantiales; no hace falta subir a ninguna cumbre para apreciar el paisaje.","plan":["Empieza en Zuheros y dedica tiempo a sus miradores y calles.","Consulta el centro de visitantes Santa Rita antes de elegir una senda.","Reserva otra jornada para Cabra o Priego y un paseo urbano."],"note":"Los itinerarios de montaña son independientes de los paseos urbanos. Comprueba los avisos y el firme antes de elegir.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierras-subbeticas/255035"},
-    {"slug":"rio-bailon","title":"El cañón del río Bailón","province":"Córdoba","place":"Zuheros · Sierra de Cabra","kind":"Senderismo","level":"Consultar ficha","theme":"canyon","teaser":"Un recorrido geológico entre el paisaje de la Nava y un cañón calizo.","lead":"El sendero permite interpretar cómo la erosión ha modelado las montañas de la Subbética. No es una simple senda urbana: planifica el recorrido completo y el regreso según la ficha del espacio protegido.","plan":["Revisa el punto de inicio y final en el itinerario oficial.","Lleva comida, agua y calzado apropiado; no cuentes con encontrar agua potable.","Deja tiempo para disfrutar de Zuheros al finalizar."],"note":"La ficha oficial prohíbe el tránsito no peatonal en el tramo indicado entre Zuheros y La Fuenfría. Revisa permisos, avisos y cierres antes de salir.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/del-r-c3-ado-bail-c3-b3n/255035"},
-    {"slug":"la-tinosa","title":"La Tiñosa, la montaña que domina Córdoba","province":"Córdoba","place":"Las Lagunillas","kind":"Senderismo","level":"Exigente","theme":"peaks","teaser":"Una ascensión de montaña para personas con preparación.","lead":"Desde Las Lagunillas se plantea una subida a la Sierra Horconera. El interés de esta excursión está tanto en el paisaje forestal como en la gran perspectiva que ofrece la parte superior de la sierra.","plan":["Consulta la ficha y las restricciones antes de organizar la visita.","Valora la preparación del grupo y el desnivel total; si no encaja, elige otro plan.","Comprueba las condiciones en montaña y considera contratar guía."],"note":"El tramo final es especialmente exigente según la Junta. No es una ruta para principiantes; no salgas si las condiciones son adversas.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/de-la-ti-c3-b1osa/255035"},
-    {"slug":"sierra-abrevia","title":"Sierra Abrevia y los paisajes de Doña Mencía","province":"Córdoba","place":"Doña Mencía · Zuheros","kind":"Senderismo","level":"Consultar ficha","theme":"hills","teaser":"Del antiguo ferrocarril a los panoramas de la sierra.","lead":"La propuesta circular oficial parte de la antigua estación de Doña Mencía y combina un tramo de la vía verde con un ascenso serrano. Es una opción para descubrir dos paisajes distintos de la misma comarca.","plan":["Sitúa la antigua estación y el recorrido completo en la ficha oficial.","Distingue el tramo de vía verde del ascenso a la sierra; no son equivalentes.","Consulta la alternativa de un paseo corto por la vía verde si el grupo no busca una subida."],"note":"Consulta distancia, desnivel, avisos, accesos y condiciones en la ficha oficial.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-abrevia"},
-    {"slug":"hornachuelos","title":"Sierra de Hornachuelos, un refugio de bosque mediterráneo","province":"Córdoba","place":"Hornachuelos","kind":"Naturaleza","level":"A tu ritmo","theme":"forest","teaser":"Dehesas, valles fluviales y refugios para las aves.","lead":"El parque ofrece una transición entre el bosque mediterráneo y los paisajes asociados a los cursos de agua. Organiza una visita centrada en los caminos abiertos al público y la interpretación natural sin buscar acceso a zonas restringidas.","plan":["Elige un centro de información o equipamiento abierto antes de salir.","Selecciona un sendero oficial acorde al grupo.","Lleva prismáticos para observar fauna desde la distancia, sin perturbarla."],"note":"No presupongas acceso a embalses ni actividades acuáticas; confirma autorización y operador para cada actividad.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-de-hornachuelos/255035"},
-    {"slug":"cardena-montoro","title":"Dehesas de Cardeña y Montoro","province":"Córdoba","place":"Cardeña","kind":"Naturaleza","level":"A tu ritmo","theme":"forest","teaser":"Un paisaje de encinas, granito y monte mediterráneo.","lead":"El centro de visitantes Venta Nueva introduce la dehesa de Los Pedroches y los ecosistemas de la Sierra de Cardeña y Montoro. Combina la interpretación del parque con una salida por caminos de uso público cuando estén disponibles.","plan":["Consulta el horario del centro Venta Nueva.","Elige un recorrido señalizado y comprueba su longitud.","Explora el paisaje sin intentar acercarte a animales salvajes."],"note":"La observación de fauna es imprevisible. Mantén distancia, cierra las cancelas cuando corresponda y no abandones el camino.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/venta-nueva/255035"},
-    {"slug":"piedra-gorda","title":"Camino de la Piedra Gorda","province":"Córdoba","place":"Cardeña","kind":"Ciclismo","level":"Consultar ficha","theme":"hills","teaser":"Caminos graníticos en la dehesa de Los Pedroches.","lead":"Este camino oficial muestra la relación entre el relieve de granito y el aprovechamiento tradicional de la dehesa. La Junta incluye la bicicleta como una posibilidad para recorrerlo, siempre atendiendo a las normas vigentes.","plan":["Comprueba la ficha del camino y las restricciones para bicicletas.","Planifica ida y retorno sin depender de un desvío sin señalizar.","Lleva agua y equipo de reparación básico."],"note":"La compatibilidad con bicicleta no implica que todos los tramos o conexiones estén habilitados o sean accesibles.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/camino-de-la-piedra-gorda"},
-    {"slug":"vuelcacarretas","title":"Camino de Vuelcacarretas","province":"Córdoba","place":"Los Pedroches","kind":"Senderismo","level":"Consultar ficha","theme":"forest","teaser":"Dehesas y paisaje rural en el entorno del río Yeguas.","lead":"Una propuesta de paseo por el paisaje humanizado de la sierra, con ganadería y explotaciones forestales que conviven con espacios de alto valor natural. La visita permite entender el territorio más allá de un simple recorrido deportivo.","plan":["Identifica el acceso oficial en la descripción del sendero.","Respeta el ganado y cualquier cierre de finca; no atravieses terrenos privados.","Consulta la previsión meteorológica y el retorno."],"note":"No improvises atajos ni accesos a propiedades. Revisa la ficha oficial antes de viajar.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/camino-de-vuelcacarretas/255035"},
-    {"slug":"caminito-del-rey","title":"Caminito del Rey: prepara tu visita sin sorpresas","province":"Málaga","place":"Desfiladero de los Gaitanes","kind":"Senderismo","level":"Reserva necesaria","theme":"canyon","teaser":"Pasarelas suspendidas y un desfiladero emblemático.","lead":"La visita se organiza mediante el sistema oficial de entradas. Antes de desplazarte, verifica fecha, acceso y condiciones de regreso: el recorrido no debe improvisarse como una ruta circular convencional.","plan":["Consulta disponibilidad y condiciones en la plataforma oficial.","Lee las normas de acceso, identificación, transporte y equipamiento.","Organiza el regreso según el itinerario y el horario de tu entrada."],"note":"La plataforma oficial indica que no pueden acceder menores de 8 años y exige acompañamiento adulto para menores de 18. Las condiciones y cierres pueden cambiar.","source":"https://www.caminitodelrey.info/es/entradas/comprar","action":"Consultar entradas oficiales"},
-    {"slug":"torcal-antequera","title":"El Torcal de Antequera, un viaje entre rocas","province":"Málaga","place":"Antequera","kind":"Naturaleza","level":"Consultar ficha","theme":"rocks","teaser":"Formaciones calizas, miradores y senderos señalizados.","lead":"El paisaje rocoso de El Torcal recompensa una visita pausada. Los senderos de uso público permiten elegir itinerarios distintos; la ruta que resulte adecuada depende del terreno, la meteorología y la preparación de cada persona.","plan":["Consulta las rutas oficiales antes de escoger la verde, amarilla o naranja.","Verifica la regulación del aparcamiento y la posible lanzadera.","No te salgas de las sendas señalizadas."],"note":"El terreno puede ser pedregoso e irregular; son posibles niebla y viento fuerte. No asumas accesibilidad física en los senderos.","source":"https://www.torcaldeantequera.com/rutas/","action":"Consultar rutas y visitas"},
-    {"slug":"montes-malaga","title":"Montes de Málaga, naturaleza cerca de la ciudad","province":"Málaga","place":"Montes de Málaga","kind":"Escapadas","level":"A tu ritmo","theme":"forest","teaser":"Pinares, patrimonio de lagares y áreas recreativas.","lead":"Dedica una jornada a descubrir la historia agrícola y forestal de Los Montes. En vez de recorrer todo el parque, una buena primera visita consiste en elegir un equipamiento y un sendero marcado compatible con el grupo.","plan":["Consulta el parque y sus equipamientos abiertos.","Valora el entorno del Lagar de Torrijos y las áreas señalizadas.","Si quieres montar en bicicleta, confirma qué pistas lo permiten."],"note":"En días de riesgo de incendio o meteorología adversa pueden cambiar los accesos y las condiciones.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/montes-de-malaga-1/255035"},
-    {"slug":"el-cerrado","title":"Sendero El Cerrado y los panoramas de Málaga","province":"Málaga","place":"Fuente de la Reina","kind":"Senderismo","level":"Consultar ficha","theme":"forest","teaser":"Sotobosque mediterráneo y miradores cuando la visibilidad acompaña.","lead":"El sendero oficial permite acercarse a una parte de los Montes de Málaga y observar la recuperación de la vegetación. Un plan para quien disfruta del bosque y quiere combinar paseo con interpretación del paisaje.","plan":["Consulta el acceso al área recreativa y la ficha oficial.","Elige un día de buena meteorología si tu objetivo son las vistas.","Permanece en los itinerarios señalizados."],"note":"No se garantiza visibilidad ni estado del firme. Consulta avisos y cierres.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/el-cerrado-1/255035"},
-    {"slug":"torrecilla","title":"Quejigales y Torrecilla, montaña de verdad","province":"Málaga","place":"Sierra de las Nieves","kind":"Senderismo","level":"Exigente","theme":"peaks","teaser":"Una clásica ascensión que exige planificación y experiencia.","lead":"El recorrido de Quejigales hacia Torrecilla atraviesa distintos pisos del paisaje de montaña. La altura, el esfuerzo y la meteorología obligan a planificarlo con rigor.","plan":["Revisa el trazado oficial, permisos y condiciones de acceso.","Evalúa la experiencia del grupo y el equipo adecuado para la temporada.","Si no se dan las condiciones, cambia la excursión por una visita de menor exigencia."],"note":"Nieve, frío y mala visibilidad complican la montaña. Contrata un guía cualificado si no tienes experiencia suficiente.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/quejigales-torrecilla/255035"},
-    {"slug":"yunquera-sauces","title":"De Yunquera a Los Sauces","province":"Málaga","place":"Yunquera","kind":"Senderismo","level":"Consultar ficha","theme":"forest","teaser":"Bosque, olivares serranos y paisajes de la Sierra de las Nieves.","lead":"El itinerario oficial conecta Yunquera con el entorno recreativo de Los Sauces. Ofrece un retrato cambiante del monte y del antiguo aprovechamiento rural. Organiza la excursión como recorrido completo, no como una simple vuelta improvisada.","plan":["Comprueba el punto de salida, la longitud y el retorno en la ficha oficial.","Consulta si los equipamientos de destino están operativos.","Lleva agua suficiente y vuelve por un itinerario autorizado."],"note":"No dependas de que los servicios o el agua estén disponibles en el área recreativa.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/yunquera-los-sauces/255035"},
-    {"slug":"juanar-marbella","title":"Juanar: miradores de la costa de Marbella","province":"Málaga","place":"Ojén · Sierra Blanca","kind":"Naturaleza","level":"Consultar ficha","theme":"coast","teaser":"Una transición entre montaña mediterránea y el horizonte del mar.","lead":"Desde el entorno de Juanar se pueden conocer miradores señalizados de Sierra Blanca. Pinos, olivos y matorral acompañan una visita que contrasta con el ambiente costero de Marbella.","plan":["Consulta el acceso oficial junto al refugio y las restricciones.","Elige los miradores señalizados sin improvisar una subida a otra cumbre.","Respeta la fauna y disfruta de las vistas desde las zonas habilitadas."],"note":"Consulta el estado del camino, meteorología y restricciones del espacio protegido.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/el-juanar-puerto-marbella/"},
-    {"slug":"cabo-de-gata","title":"Cabo de Gata-Níjar: volcanes y mar","province":"Almería","place":"Níjar · San José","kind":"Naturaleza","level":"Consultar ficha","theme":"coast","teaser":"Un litoral volcánico de acantilados y calas.","lead":"Combina una visita a los pueblos y una salida por senderos señalizados del parque. La naturaleza volcánica del entorno se aprecia en sus colores y formaciones rocosas.","plan":["Consulta equipamientos y accesos en la ficha del parque.","Elige una playa autorizada o un itinerario señalizado.","Planifica el regreso y lleva agua abundante."],"note":"No entres en zonas restringidas; consulta los avisos de acceso y condiciones del mar.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/cabo-de-gata-nijar-2/255035","reviewed":"2027-01-02"},
-    {"slug":"salinas-cabo-gata","title":"Salinas de Cabo de Gata: aves entre sal y arena","province":"Almería","place":"Cabo de Gata","kind":"Naturaleza","level":"Consultar ficha","theme":"coast","teaser":"Un humedal costero de importancia internacional.","lead":"Observa las aves desde los equipamientos públicos indicados por el parque. Distintas especies utilizan las salinas como zona de descanso y alimentación durante sus desplazamientos.","plan":["Confirma cuáles son los observatorios de uso público.","Lleva prismáticos y protege la vista del sol.","Respeta el silencio y las zonas de trabajo de las salinas."],"note":"La presencia de aves no está garantizada. No cruces instalaciones salineras ni zonas vedadas.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/salinas-del-cabo-de-gata/255035","reviewed":"2027-01-02"},
-    {"slug":"sierra-grazalema","title":"Sierra de Grazalema, entre pueblos blancos y pinsapos","province":"Cádiz","place":"Grazalema · El Bosque","kind":"Escapadas","level":"Consultar ficha","theme":"peaks","teaser":"Relieve calizo, pueblos serranos y bosques singulares.","lead":"Haz base en un pueblo blanco y consulta en El Bosque los recorridos abiertos. La sierra combina montañas calizas, valles y bosques de pinsapo.","plan":["Consulta la información oficial sobre permisos.","Selecciona un itinerario adecuado al grupo.","Reserva tiempo para descubrir los pueblos y su patrimonio."],"note":"Algunos senderos en la zona de reserva tienen cupos o restricciones estacionales. No presupongas acceso libre.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/es0000031-sierra-de-grazalema/255035","reviewed":"2027-01-02"},
-    {"slug":"el-bosque-grazalema","title":"El Bosque: una puerta a la sierra gaditana","province":"Cádiz","place":"El Bosque","kind":"Naturaleza","level":"Consultar ficha","theme":"forest","teaser":"Un centro de visitantes para comprender el paisaje serrano.","lead":"Empieza en el centro de visitantes para descubrir la diversidad natural y cultural de Grazalema, desde la vegetación hasta los usos tradicionales de la sierra.","plan":["Comprueba horario y apertura del centro.","Consulta allí los itinerarios autorizados.","Completa la jornada con una visita al pueblo."],"note":"Comprueba también los avisos meteorológicos; la lluvia puede afectar a los senderos.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/el-bosque-1/255035","reviewed":"2027-01-02"},
-    {"slug":"sierra-nevada","title":"Sierra Nevada: de los valles a la alta montaña","province":"Granada","place":"Sierra Nevada · Poqueira","kind":"Naturaleza","level":"Consultar ficha","theme":"peaks","teaser":"Grandes contrastes de altitud, vegetación y paisaje.","lead":"Organiza una visita de descubrimiento del espacio natural sin necesidad de ascender a las cumbres. Los valles y sus bosques permiten acercarse a una montaña de gran diversidad ecológica.","plan":["Consulta las zonas y equipamientos abiertos.","Escoge un recorrido balizado de dificultad apropiada.","Comprueba las condiciones de montaña y la hora de regreso."],"note":"La nieve, hielo, viento e insolación pueden cambiar drásticamente las condiciones. No improvises rutas de alta montaña.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-nevada-2","reviewed":"2027-01-02"},
-    {"slug":"valle-dilar","title":"El valle del Dílar, al pie de Sierra Nevada","province":"Granada","place":"Dílar","kind":"Escapadas","level":"Consultar ficha","theme":"forest","teaser":"Un paisaje de laderas y vegetación al pie del macizo.","lead":"Explora el entorno del valle del Dílar como alternativa a la alta montaña. El parque destaca sus valles como espacios donde es posible observar la fauna desde la distancia.","plan":["Consulta la ficha general y los equipamientos del espacio natural.","Elige únicamente un paseo público autorizado.","Dedica tiempo a la observación tranquila del entorno."],"note":"No busques fauna fuera de los caminos ni te acerques a animales salvajes. Consulta el estado de los accesos.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-nevada/255035","reviewed":"2027-01-02"},
-    {"slug":"sierra-aracena","title":"Sierra de Aracena y Picos de Aroche","province":"Huelva","place":"Aracena · Alájar","kind":"Escapadas","level":"Consultar ficha","theme":"forest","teaser":"Pueblos, dehesas y castañares en Sierra Morena.","lead":"Alterna las visitas a pueblos serranos con recorridos públicos entre masas forestales. El paisaje de la sierra combina castaños, encinares, alcornoques y patrimonio rural.","plan":["Infórmate en el centro de visitantes de los itinerarios abiertos.","Elige una localidad como base para la salida.","Combina un paseo rural con una visita patrimonial."],"note":"Los caminos pueden atravesar espacios ganaderos; respeta cierres y señalización.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-de-aracena-y-picos-de-aroche-2/","reviewed":"2027-01-02"},
-    {"slug":"aracena-corteconcepcion","title":"Camino entre Aracena y Corteconcepción","province":"Huelva","place":"Aracena · Corteconcepción","kind":"Senderismo","level":"Consultar ficha","theme":"forest","teaser":"Caminos serranos, muros tradicionales y huertos.","lead":"El itinerario oficial enlaza ambos pueblos por un camino rural. Permite distinguir terrenos forestales, cultivos y vegetación de ribera.","plan":["Consulta la descripción oficial y la distancia.","Planifica el retorno antes de comenzar.","Respeta el tránsito local y permanece en las sendas."],"note":"No presupongas que todos los accesos secundarios o caminos privados estén disponibles.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/aracena-corteconcepci-c3-b3n/255035","reviewed":"2027-01-02"},
-    {"slug":"cazorla-segura","title":"Sierras de Cazorla, Segura y Las Villas","province":"Jaén","place":"Cazorla · Sierra de Segura","kind":"Naturaleza","level":"Consultar ficha","theme":"peaks","teaser":"Bosques de montaña, ríos y paisajes serranos.","lead":"Planifica varios días en lugar de intentar abarcar todo el parque de una vez. Los ríos y la montaña estructuran un territorio de gran extensión.","plan":["Consulta el centro de visitantes Torre del Vinagre.","Escoge una senda oficial o visita interpretativa.","Reserva tiempo para los pueblos de la zona."],"note":"Consulta las normas de cada espacio y cualquier acceso regulado. No se garantiza observación de fauna.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierras-de-cazorla-segura-y-las-villas","reviewed":"2027-01-02"},
-    {"slug":"torre-vinagre","title":"Torre del Vinagre: descubre la flora de Cazorla","province":"Jaén","place":"Entorno del Tranco","kind":"Naturaleza","level":"Consultar ficha","theme":"forest","teaser":"Información sobre la naturaleza y la vegetación de la sierra.","lead":"El entorno de Torre del Vinagre reúne servicios de interpretación y un jardín botánico con plantas características del espacio natural. Es un buen punto para preparar una visita.","plan":["Comprueba horarios de los equipamientos en la fuente oficial.","Organiza el desplazamiento por la carretera del Tranco.","Consulta allí las propuestas de paseo y actividades."],"note":"La apertura y servicios pueden variar; verifica antes de desplazarte.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/es0000035-sierras-de-cazorla-segura-y-las-villas","reviewed":"2027-01-02"},
-    {"slug":"sierra-morena-sevilla","title":"Sierra Morena de Sevilla: dehesas y roca","province":"Sevilla","place":"Constantina · San Nicolás del Puerto","kind":"Naturaleza","level":"Consultar ficha","theme":"rocks","teaser":"Paisajes forestales y la huella de la historia minera.","lead":"El parque combina dehesas, cursos de agua y paisajes minerales. Entre sus recursos de visita se encuentran los centros de información y el entorno de Cerro del Hierro.","plan":["Consulta la red actual de equipamientos y senderos.","Infórmate sobre el acceso al Cerro del Hierro.","Selecciona una visita compatible con la preparación del grupo."],"note":"No entres en antiguas excavaciones ni practiques escalada sin preparación y condiciones seguras.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-norte-de-sevilla/","reviewed":"2027-01-02"},
-    {"slug":"el-robledo","title":"El Robledo: naturaleza cerca de Constantina","province":"Sevilla","place":"Constantina","kind":"Escapadas","level":"Consultar ficha","theme":"forest","teaser":"Una introducción al paisaje de la sierra sevillana.","lead":"El centro de visitantes El Robledo permite interpretar los usos humanos de la dehesa y la vegetación mediterránea. Puede complementarse con el jardín botánico próximo.","plan":["Comprueba horarios y disponibilidad del equipamiento.","Consulta el acceso oficial desde Constantina.","Elige una visita tranquila por los espacios abiertos al público."],"note":"No asumas accesibilidad física ni apertura: confirma condiciones antes de la visita.","source":"https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/el-robledo-2/255035","reviewed":"2027-01-02"}
+    {
+      "slug": "sierras-subbeticas",
+      "title": "Sierras Subbéticas: un fin de semana entre caliza y olivos",
+      "province": "Córdoba",
+      "place": "Cabra · Zuheros · Priego",
+      "kind": "Escapadas",
+      "level": "A tu ritmo",
+      "theme": "hills",
+      "teaser": "Pueblos blancos, miradores y el paisaje kárstico de un geoparque.",
+      "lead": "Haz base en uno de los pueblos de la Subbética y dedica una jornada a sus cascos antiguos y otra a un sendero señalizado. El parque reúne formaciones calizas, olivar y manantiales; no hace falta subir a ninguna cumbre para apreciar el paisaje.",
+      "plan": [
+        "Empieza en Zuheros y dedica tiempo a sus miradores y calles.",
+        "Consulta el centro de visitantes Santa Rita antes de elegir una senda.",
+        "Reserva otra jornada para Cabra o Priego y un paseo urbano."
+      ],
+      "note": "Los itinerarios de montaña son independientes de los paseos urbanos. Comprueba los avisos y el firme antes de elegir.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierras-subbeticas/255035"
+    },
+    {
+      "slug": "rio-bailon",
+      "title": "El cañón del río Bailón",
+      "province": "Córdoba",
+      "place": "Zuheros · Sierra de Cabra",
+      "kind": "Senderismo",
+      "level": "Consultar ficha",
+      "theme": "canyon",
+      "teaser": "Un recorrido geológico entre el paisaje de la Nava y un cañón calizo.",
+      "lead": "El sendero permite interpretar cómo la erosión ha modelado las montañas de la Subbética. No es una simple senda urbana: planifica el recorrido completo y el regreso según la ficha del espacio protegido.",
+      "plan": [
+        "Revisa el punto de inicio y final en el itinerario oficial.",
+        "Lleva comida, agua y calzado apropiado; no cuentes con encontrar agua potable.",
+        "Deja tiempo para disfrutar de Zuheros al finalizar."
+      ],
+      "note": "La ficha oficial prohíbe el tránsito no peatonal en el tramo indicado entre Zuheros y La Fuenfría. Revisa permisos, avisos y cierres antes de salir.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/del-r-c3-ado-bail-c3-b3n/255035"
+    },
+    {
+      "slug": "la-tinosa",
+      "title": "La Tiñosa, la montaña que domina Córdoba",
+      "province": "Córdoba",
+      "place": "Las Lagunillas",
+      "kind": "Senderismo",
+      "level": "Exigente",
+      "theme": "peaks",
+      "teaser": "Una ascensión de montaña para personas con preparación.",
+      "lead": "Desde Las Lagunillas se plantea una subida a la Sierra Horconera. El interés de esta excursión está tanto en el paisaje forestal como en la gran perspectiva que ofrece la parte superior de la sierra.",
+      "plan": [
+        "Consulta la ficha y las restricciones antes de organizar la visita.",
+        "Valora la preparación del grupo y el desnivel total; si no encaja, elige otro plan.",
+        "Comprueba las condiciones en montaña y considera contratar guía."
+      ],
+      "note": "El tramo final es especialmente exigente según la Junta. No es una ruta para principiantes; no salgas si las condiciones son adversas.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/de-la-ti-c3-b1osa/255035"
+    },
+    {
+      "slug": "sierra-abrevia",
+      "title": "Sierra Abrevia y los paisajes de Doña Mencía",
+      "province": "Córdoba",
+      "place": "Doña Mencía · Zuheros",
+      "kind": "Senderismo",
+      "level": "Consultar ficha",
+      "theme": "hills",
+      "teaser": "Del antiguo ferrocarril a los panoramas de la sierra.",
+      "lead": "La propuesta circular oficial parte de la antigua estación de Doña Mencía y combina un tramo de la vía verde con un ascenso serrano. Es una opción para descubrir dos paisajes distintos de la misma comarca.",
+      "plan": [
+        "Sitúa la antigua estación y el recorrido completo en la ficha oficial.",
+        "Distingue el tramo de vía verde del ascenso a la sierra; no son equivalentes.",
+        "Consulta la alternativa de un paseo corto por la vía verde si el grupo no busca una subida."
+      ],
+      "note": "Consulta distancia, desnivel, avisos, accesos y condiciones en la ficha oficial.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-abrevia"
+    },
+    {
+      "slug": "hornachuelos",
+      "title": "Sierra de Hornachuelos, un refugio de bosque mediterráneo",
+      "province": "Córdoba",
+      "place": "Hornachuelos",
+      "kind": "Naturaleza",
+      "level": "A tu ritmo",
+      "theme": "forest",
+      "teaser": "Dehesas, valles fluviales y refugios para las aves.",
+      "lead": "El parque ofrece una transición entre el bosque mediterráneo y los paisajes asociados a los cursos de agua. Organiza una visita centrada en los caminos abiertos al público y la interpretación natural sin buscar acceso a zonas restringidas.",
+      "plan": [
+        "Elige un centro de información o equipamiento abierto antes de salir.",
+        "Selecciona un sendero oficial acorde al grupo.",
+        "Lleva prismáticos para observar fauna desde la distancia, sin perturbarla."
+      ],
+      "note": "No presupongas acceso a embalses ni actividades acuáticas; confirma autorización y operador para cada actividad.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-de-hornachuelos/255035"
+    },
+    {
+      "slug": "cardena-montoro",
+      "title": "Dehesas de Cardeña y Montoro",
+      "province": "Córdoba",
+      "place": "Cardeña",
+      "kind": "Naturaleza",
+      "level": "A tu ritmo",
+      "theme": "forest",
+      "teaser": "Un paisaje de encinas, granito y monte mediterráneo.",
+      "lead": "El centro de visitantes Venta Nueva introduce la dehesa de Los Pedroches y los ecosistemas de la Sierra de Cardeña y Montoro. Combina la interpretación del parque con una salida por caminos de uso público cuando estén disponibles.",
+      "plan": [
+        "Consulta el horario del centro Venta Nueva.",
+        "Elige un recorrido señalizado y comprueba su longitud.",
+        "Explora el paisaje sin intentar acercarte a animales salvajes."
+      ],
+      "note": "La observación de fauna es imprevisible. Mantén distancia, cierra las cancelas cuando corresponda y no abandones el camino.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/venta-nueva/255035"
+    },
+    {
+      "slug": "piedra-gorda",
+      "title": "Camino de la Piedra Gorda",
+      "province": "Córdoba",
+      "place": "Cardeña",
+      "kind": "Ciclismo",
+      "level": "Consultar ficha",
+      "theme": "hills",
+      "teaser": "Caminos graníticos en la dehesa de Los Pedroches.",
+      "lead": "Este camino oficial muestra la relación entre el relieve de granito y el aprovechamiento tradicional de la dehesa. La Junta incluye la bicicleta como una posibilidad para recorrerlo, siempre atendiendo a las normas vigentes.",
+      "plan": [
+        "Comprueba la ficha del camino y las restricciones para bicicletas.",
+        "Planifica ida y retorno sin depender de un desvío sin señalizar.",
+        "Lleva agua y equipo de reparación básico."
+      ],
+      "note": "La compatibilidad con bicicleta no implica que todos los tramos o conexiones estén habilitados o sean accesibles.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/camino-de-la-piedra-gorda"
+    },
+    {
+      "slug": "vuelcacarretas",
+      "title": "Camino de Vuelcacarretas",
+      "province": "Córdoba",
+      "place": "Los Pedroches",
+      "kind": "Senderismo",
+      "level": "Consultar ficha",
+      "theme": "forest",
+      "teaser": "Dehesas y paisaje rural en el entorno del río Yeguas.",
+      "lead": "Una propuesta de paseo por el paisaje humanizado de la sierra, con ganadería y explotaciones forestales que conviven con espacios de alto valor natural. La visita permite entender el territorio más allá de un simple recorrido deportivo.",
+      "plan": [
+        "Identifica el acceso oficial en la descripción del sendero.",
+        "Respeta el ganado y cualquier cierre de finca; no atravieses terrenos privados.",
+        "Consulta la previsión meteorológica y el retorno."
+      ],
+      "note": "No improvises atajos ni accesos a propiedades. Revisa la ficha oficial antes de viajar.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/camino-de-vuelcacarretas/255035"
+    },
+    {
+      "slug": "caminito-del-rey",
+      "title": "Caminito del Rey: prepara tu visita sin sorpresas",
+      "province": "Málaga",
+      "place": "Desfiladero de los Gaitanes",
+      "kind": "Senderismo",
+      "level": "Reserva necesaria",
+      "theme": "canyon",
+      "teaser": "Pasarelas suspendidas y un desfiladero emblemático.",
+      "lead": "La visita se organiza mediante el sistema oficial de entradas. Antes de desplazarte, verifica fecha, acceso y condiciones de regreso: el recorrido no debe improvisarse como una ruta circular convencional.",
+      "plan": [
+        "Consulta disponibilidad y condiciones en la plataforma oficial.",
+        "Lee las normas de acceso, identificación, transporte y equipamiento.",
+        "Organiza el regreso según el itinerario y el horario de tu entrada."
+      ],
+      "note": "La plataforma oficial indica que no pueden acceder menores de 8 años y exige acompañamiento adulto para menores de 18. Las condiciones y cierres pueden cambiar.",
+      "source": "https://www.caminitodelrey.info/es/entradas/comprar",
+      "action": "Consultar entradas oficiales"
+    },
+    {
+      "slug": "torcal-antequera",
+      "title": "El Torcal de Antequera, un viaje entre rocas",
+      "province": "Málaga",
+      "place": "Antequera",
+      "kind": "Naturaleza",
+      "level": "Consultar ficha",
+      "theme": "rocks",
+      "teaser": "Formaciones calizas, miradores y senderos señalizados.",
+      "lead": "El paisaje rocoso de El Torcal recompensa una visita pausada. Los senderos de uso público permiten elegir itinerarios distintos; la ruta que resulte adecuada depende del terreno, la meteorología y la preparación de cada persona.",
+      "plan": [
+        "Consulta las rutas oficiales antes de escoger la verde, amarilla o naranja.",
+        "Verifica la regulación del aparcamiento y la posible lanzadera.",
+        "No te salgas de las sendas señalizadas."
+      ],
+      "note": "El terreno puede ser pedregoso e irregular; son posibles niebla y viento fuerte. No asumas accesibilidad física en los senderos.",
+      "source": "https://www.torcaldeantequera.com/rutas/",
+      "action": "Consultar rutas y visitas"
+    },
+    {
+      "slug": "montes-malaga",
+      "title": "Montes de Málaga, naturaleza cerca de la ciudad",
+      "province": "Málaga",
+      "place": "Montes de Málaga",
+      "kind": "Escapadas",
+      "level": "A tu ritmo",
+      "theme": "forest",
+      "teaser": "Pinares, patrimonio de lagares y áreas recreativas.",
+      "lead": "Dedica una jornada a descubrir la historia agrícola y forestal de Los Montes. En vez de recorrer todo el parque, una buena primera visita consiste en elegir un equipamiento y un sendero marcado compatible con el grupo.",
+      "plan": [
+        "Consulta el parque y sus equipamientos abiertos.",
+        "Valora el entorno del Lagar de Torrijos y las áreas señalizadas.",
+        "Si quieres montar en bicicleta, confirma qué pistas lo permiten."
+      ],
+      "note": "En días de riesgo de incendio o meteorología adversa pueden cambiar los accesos y las condiciones.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/montes-de-malaga-1/255035"
+    },
+    {
+      "slug": "el-cerrado",
+      "title": "Sendero El Cerrado y los panoramas de Málaga",
+      "province": "Málaga",
+      "place": "Fuente de la Reina",
+      "kind": "Senderismo",
+      "level": "Consultar ficha",
+      "theme": "forest",
+      "teaser": "Sotobosque mediterráneo y miradores cuando la visibilidad acompaña.",
+      "lead": "El sendero oficial permite acercarse a una parte de los Montes de Málaga y observar la recuperación de la vegetación. Un plan para quien disfruta del bosque y quiere combinar paseo con interpretación del paisaje.",
+      "plan": [
+        "Consulta el acceso al área recreativa y la ficha oficial.",
+        "Elige un día de buena meteorología si tu objetivo son las vistas.",
+        "Permanece en los itinerarios señalizados."
+      ],
+      "note": "No se garantiza visibilidad ni estado del firme. Consulta avisos y cierres.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/el-cerrado-1/255035"
+    },
+    {
+      "slug": "torrecilla",
+      "title": "Quejigales y Torrecilla, montaña de verdad",
+      "province": "Málaga",
+      "place": "Sierra de las Nieves",
+      "kind": "Senderismo",
+      "level": "Exigente",
+      "theme": "peaks",
+      "teaser": "Una clásica ascensión que exige planificación y experiencia.",
+      "lead": "El recorrido de Quejigales hacia Torrecilla atraviesa distintos pisos del paisaje de montaña. La altura, el esfuerzo y la meteorología obligan a planificarlo con rigor.",
+      "plan": [
+        "Revisa el trazado oficial, permisos y condiciones de acceso.",
+        "Evalúa la experiencia del grupo y el equipo adecuado para la temporada.",
+        "Si no se dan las condiciones, cambia la excursión por una visita de menor exigencia."
+      ],
+      "note": "Nieve, frío y mala visibilidad complican la montaña. Contrata un guía cualificado si no tienes experiencia suficiente.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/quejigales-torrecilla/255035"
+    },
+    {
+      "slug": "yunquera-sauces",
+      "title": "De Yunquera a Los Sauces",
+      "province": "Málaga",
+      "place": "Yunquera",
+      "kind": "Senderismo",
+      "level": "Consultar ficha",
+      "theme": "forest",
+      "teaser": "Bosque, olivares serranos y paisajes de la Sierra de las Nieves.",
+      "lead": "El itinerario oficial conecta Yunquera con el entorno recreativo de Los Sauces. Ofrece un retrato cambiante del monte y del antiguo aprovechamiento rural. Organiza la excursión como recorrido completo, no como una simple vuelta improvisada.",
+      "plan": [
+        "Comprueba el punto de salida, la longitud y el retorno en la ficha oficial.",
+        "Consulta si los equipamientos de destino están operativos.",
+        "Lleva agua suficiente y vuelve por un itinerario autorizado."
+      ],
+      "note": "No dependas de que los servicios o el agua estén disponibles en el área recreativa.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/yunquera-los-sauces/255035"
+    },
+    {
+      "slug": "juanar-marbella",
+      "title": "Juanar: miradores de la costa de Marbella",
+      "province": "Málaga",
+      "place": "Ojén · Sierra Blanca",
+      "kind": "Naturaleza",
+      "level": "Consultar ficha",
+      "theme": "coast",
+      "teaser": "Una transición entre montaña mediterránea y el horizonte del mar.",
+      "lead": "Desde el entorno de Juanar se pueden conocer miradores señalizados de Sierra Blanca. Pinos, olivos y matorral acompañan una visita que contrasta con el ambiente costero de Marbella.",
+      "plan": [
+        "Consulta el acceso oficial junto al refugio y las restricciones.",
+        "Elige los miradores señalizados sin improvisar una subida a otra cumbre.",
+        "Respeta la fauna y disfruta de las vistas desde las zonas habilitadas."
+      ],
+      "note": "Consulta el estado del camino, meteorología y restricciones del espacio protegido.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/el-juanar-puerto-marbella/"
+    },
+    {
+      "slug": "cabo-de-gata",
+      "title": "Cabo de Gata-Níjar: volcanes y mar",
+      "province": "Almería",
+      "place": "Níjar · San José",
+      "kind": "Naturaleza",
+      "level": "Consultar ficha",
+      "theme": "coast",
+      "teaser": "Un litoral volcánico de acantilados y calas.",
+      "lead": "Combina una visita a los pueblos y una salida por senderos señalizados del parque. La naturaleza volcánica del entorno se aprecia en sus colores y formaciones rocosas.",
+      "plan": [
+        "Consulta equipamientos y accesos en la ficha del parque.",
+        "Elige una playa autorizada o un itinerario señalizado.",
+        "Planifica el regreso y lleva agua abundante."
+      ],
+      "note": "No entres en zonas restringidas; consulta los avisos de acceso y condiciones del mar.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/cabo-de-gata-nijar-2/255035",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "salinas-cabo-gata",
+      "title": "Salinas de Cabo de Gata: aves entre sal y arena",
+      "province": "Almería",
+      "place": "Cabo de Gata",
+      "kind": "Naturaleza",
+      "level": "Consultar ficha",
+      "theme": "coast",
+      "teaser": "Un humedal costero de importancia internacional.",
+      "lead": "Observa las aves desde los equipamientos públicos indicados por el parque. Distintas especies utilizan las salinas como zona de descanso y alimentación durante sus desplazamientos.",
+      "plan": [
+        "Confirma cuáles son los observatorios de uso público.",
+        "Lleva prismáticos y protege la vista del sol.",
+        "Respeta el silencio y las zonas de trabajo de las salinas."
+      ],
+      "note": "La presencia de aves no está garantizada. No cruces instalaciones salineras ni zonas vedadas.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/salinas-del-cabo-de-gata/255035",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "sierra-grazalema",
+      "title": "Sierra de Grazalema, entre pueblos blancos y pinsapos",
+      "province": "Cádiz",
+      "place": "Grazalema · El Bosque",
+      "kind": "Escapadas",
+      "level": "Consultar ficha",
+      "theme": "peaks",
+      "teaser": "Relieve calizo, pueblos serranos y bosques singulares.",
+      "lead": "Haz base en un pueblo blanco y consulta en El Bosque los recorridos abiertos. La sierra combina montañas calizas, valles y bosques de pinsapo.",
+      "plan": [
+        "Consulta la información oficial sobre permisos.",
+        "Selecciona un itinerario adecuado al grupo.",
+        "Reserva tiempo para descubrir los pueblos y su patrimonio."
+      ],
+      "note": "Algunos senderos en la zona de reserva tienen cupos o restricciones estacionales. No presupongas acceso libre.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/es0000031-sierra-de-grazalema/255035",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "el-bosque-grazalema",
+      "title": "El Bosque: una puerta a la sierra gaditana",
+      "province": "Cádiz",
+      "place": "El Bosque",
+      "kind": "Naturaleza",
+      "level": "Consultar ficha",
+      "theme": "forest",
+      "teaser": "Un centro de visitantes para comprender el paisaje serrano.",
+      "lead": "Empieza en el centro de visitantes para descubrir la diversidad natural y cultural de Grazalema, desde la vegetación hasta los usos tradicionales de la sierra.",
+      "plan": [
+        "Comprueba horario y apertura del centro.",
+        "Consulta allí los itinerarios autorizados.",
+        "Completa la jornada con una visita al pueblo."
+      ],
+      "note": "Comprueba también los avisos meteorológicos; la lluvia puede afectar a los senderos.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/el-bosque-1/255035",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "sierra-nevada",
+      "title": "Sierra Nevada: de los valles a la alta montaña",
+      "province": "Granada",
+      "place": "Sierra Nevada · Poqueira",
+      "kind": "Naturaleza",
+      "level": "Consultar ficha",
+      "theme": "peaks",
+      "teaser": "Grandes contrastes de altitud, vegetación y paisaje.",
+      "lead": "Organiza una visita de descubrimiento del espacio natural sin necesidad de ascender a las cumbres. Los valles y sus bosques permiten acercarse a una montaña de gran diversidad ecológica.",
+      "plan": [
+        "Consulta las zonas y equipamientos abiertos.",
+        "Escoge un recorrido balizado de dificultad apropiada.",
+        "Comprueba las condiciones de montaña y la hora de regreso."
+      ],
+      "note": "La nieve, hielo, viento e insolación pueden cambiar drásticamente las condiciones. No improvises rutas de alta montaña.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-nevada-2",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "valle-dilar",
+      "title": "El valle del Dílar, al pie de Sierra Nevada",
+      "province": "Granada",
+      "place": "Dílar",
+      "kind": "Escapadas",
+      "level": "Consultar ficha",
+      "theme": "forest",
+      "teaser": "Un paisaje de laderas y vegetación al pie del macizo.",
+      "lead": "Explora el entorno del valle del Dílar como alternativa a la alta montaña. El parque destaca sus valles como espacios donde es posible observar la fauna desde la distancia.",
+      "plan": [
+        "Consulta la ficha general y los equipamientos del espacio natural.",
+        "Elige únicamente un paseo público autorizado.",
+        "Dedica tiempo a la observación tranquila del entorno."
+      ],
+      "note": "No busques fauna fuera de los caminos ni te acerques a animales salvajes. Consulta el estado de los accesos.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-nevada/255035",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "sierra-aracena",
+      "title": "Sierra de Aracena y Picos de Aroche",
+      "province": "Huelva",
+      "place": "Aracena · Alájar",
+      "kind": "Escapadas",
+      "level": "Consultar ficha",
+      "theme": "forest",
+      "teaser": "Pueblos, dehesas y castañares en Sierra Morena.",
+      "lead": "Alterna las visitas a pueblos serranos con recorridos públicos entre masas forestales. El paisaje de la sierra combina castaños, encinares, alcornoques y patrimonio rural.",
+      "plan": [
+        "Infórmate en el centro de visitantes de los itinerarios abiertos.",
+        "Elige una localidad como base para la salida.",
+        "Combina un paseo rural con una visita patrimonial."
+      ],
+      "note": "Los caminos pueden atravesar espacios ganaderos; respeta cierres y señalización.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-de-aracena-y-picos-de-aroche-2/",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "aracena-corteconcepcion",
+      "title": "Camino entre Aracena y Corteconcepción",
+      "province": "Huelva",
+      "place": "Aracena · Corteconcepción",
+      "kind": "Senderismo",
+      "level": "Consultar ficha",
+      "theme": "forest",
+      "teaser": "Caminos serranos, muros tradicionales y huertos.",
+      "lead": "El itinerario oficial enlaza ambos pueblos por un camino rural. Permite distinguir terrenos forestales, cultivos y vegetación de ribera.",
+      "plan": [
+        "Consulta la descripción oficial y la distancia.",
+        "Planifica el retorno antes de comenzar.",
+        "Respeta el tránsito local y permanece en las sendas."
+      ],
+      "note": "No presupongas que todos los accesos secundarios o caminos privados estén disponibles.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/aracena-corteconcepci-c3-b3n/255035",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "cazorla-segura",
+      "title": "Sierras de Cazorla, Segura y Las Villas",
+      "province": "Jaén",
+      "place": "Cazorla · Sierra de Segura",
+      "kind": "Naturaleza",
+      "level": "Consultar ficha",
+      "theme": "peaks",
+      "teaser": "Bosques de montaña, ríos y paisajes serranos.",
+      "lead": "Planifica varios días en lugar de intentar abarcar todo el parque de una vez. Los ríos y la montaña estructuran un territorio de gran extensión.",
+      "plan": [
+        "Consulta el centro de visitantes Torre del Vinagre.",
+        "Escoge una senda oficial o visita interpretativa.",
+        "Reserva tiempo para los pueblos de la zona."
+      ],
+      "note": "Consulta las normas de cada espacio y cualquier acceso regulado. No se garantiza observación de fauna.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierras-de-cazorla-segura-y-las-villas",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "torre-vinagre",
+      "title": "Torre del Vinagre: descubre la flora de Cazorla",
+      "province": "Jaén",
+      "place": "Entorno del Tranco",
+      "kind": "Naturaleza",
+      "level": "Consultar ficha",
+      "theme": "forest",
+      "teaser": "Información sobre la naturaleza y la vegetación de la sierra.",
+      "lead": "El entorno de Torre del Vinagre reúne servicios de interpretación y un jardín botánico con plantas características del espacio natural. Es un buen punto para preparar una visita.",
+      "plan": [
+        "Comprueba horarios de los equipamientos en la fuente oficial.",
+        "Organiza el desplazamiento por la carretera del Tranco.",
+        "Consulta allí las propuestas de paseo y actividades."
+      ],
+      "note": "La apertura y servicios pueden variar; verifica antes de desplazarte.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/es0000035-sierras-de-cazorla-segura-y-las-villas",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "sierra-morena-sevilla",
+      "title": "Sierra Morena de Sevilla: dehesas y roca",
+      "province": "Sevilla",
+      "place": "Constantina · San Nicolás del Puerto",
+      "kind": "Naturaleza",
+      "level": "Consultar ficha",
+      "theme": "rocks",
+      "teaser": "Paisajes forestales y la huella de la historia minera.",
+      "lead": "El parque combina dehesas, cursos de agua y paisajes minerales. Entre sus recursos de visita se encuentran los centros de información y el entorno de Cerro del Hierro.",
+      "plan": [
+        "Consulta la red actual de equipamientos y senderos.",
+        "Infórmate sobre el acceso al Cerro del Hierro.",
+        "Selecciona una visita compatible con la preparación del grupo."
+      ],
+      "note": "No entres en antiguas excavaciones ni practiques escalada sin preparación y condiciones seguras.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/sierra-norte-de-sevilla/",
+      "reviewed": "2027-01-02"
+    },
+    {
+      "slug": "el-robledo",
+      "title": "El Robledo: naturaleza cerca de Constantina",
+      "province": "Sevilla",
+      "place": "Constantina",
+      "kind": "Escapadas",
+      "level": "Consultar ficha",
+      "theme": "forest",
+      "teaser": "Una introducción al paisaje de la sierra sevillana.",
+      "lead": "El centro de visitantes El Robledo permite interpretar los usos humanos de la dehesa y la vegetación mediterránea. Puede complementarse con el jardín botánico próximo.",
+      "plan": [
+        "Comprueba horarios y disponibilidad del equipamiento.",
+        "Consulta el acceso oficial desde Constantina.",
+        "Elige una visita tranquila por los espacios abiertos al público."
+      ],
+      "note": "No asumas accesibilidad física ni apertura: confirma condiciones antes de la visita.",
+      "source": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/el-robledo-2/255035",
+      "reviewed": "2027-01-02"
+    }
   ],
-  "operators":[
-    {"name":"Karma Turismo Activo","province":"Córdoba","place":"Río Genil · Priego","tags":"Kayak · Rafting · Barranquismo","url":"https://www.karmaturismoactivo.com/","desc":"Su web ofrece actividades acuáticas en Córdoba y descensos de barrancos."},
-    {"name":"Wildquivir","province":"Córdoba","place":"Villa del Río","tags":"Kayak · Aventura acuática","url":"https://wildquivir.com/sobre-nosotros/","desc":"Operador que anuncia experiencias en el Guadalquivir y otros entornos naturales."},
-    {"name":"Active Andalucía","province":"Córdoba","place":"Embalse de La Breña II","tags":"Kayak · Paddle surf","url":"https://activeandalucia.es/actividades-acuaticas-en-cordoba/","desc":"Su catálogo incluye kayak y otros deportes acuáticos en el embalse."},
-    {"name":"Hornitural","province":"Córdoba","place":"Hornachuelos","tags":"Naturaleza · Rutas didácticas","url":"https://turismohornachuelos.es/empresas/hornitural/","desc":"Ficha publicada por el portal turístico municipal de Hornachuelos."},
-    {"name":"Aventura Ronda","province":"Málaga","place":"Ronda","tags":"Barranquismo · Senderismo · Piragüismo","url":"https://aventuraronda.com/actividades/","desc":"Su web describe distintas actividades de turismo activo y multiaventura."},
-    {"name":"Pangea Active Nature","province":"Málaga","place":"Ronda","tags":"Barranquismo · Escalada · Vías ferratas","url":"https://www.pangeacentral.com/","desc":"Operador de deportes de aventura con oficina anunciada en Ronda."},
-    {"name":"SierrAventura Ronda","province":"Málaga","place":"Serranía de Ronda","tags":"Multiaventura · Senderismo","url":"https://sierraventuraronda.com/","desc":"Su web presenta experiencias de ocio al aire libre en la Serranía."},
-    {"name":"Sportmountain","province":"Málaga","place":"Ronda","tags":"Multiaventura · Montaña","url":"https://sportmountain.es/quienes-somos/","desc":"Su web presenta actividades de montaña y aventura mediante guías."}
+  "operators": [
+    {
+      "name": "Karma Turismo Activo",
+      "province": "Córdoba",
+      "place": "Río Genil · Priego",
+      "tags": "Kayak · Rafting · Barranquismo",
+      "url": "https://www.karmaturismoactivo.com/",
+      "desc": "Su web ofrece actividades acuáticas en Córdoba y descensos de barrancos."
+    },
+    {
+      "name": "Wildquivir",
+      "province": "Córdoba",
+      "place": "Villa del Río",
+      "tags": "Kayak · Aventura acuática",
+      "url": "https://wildquivir.com/sobre-nosotros/",
+      "desc": "Operador que anuncia experiencias en el Guadalquivir y otros entornos naturales.",
+      "fallback_url": "https://www.juntadeandalucia.es/aaiicc/agendaculturaldeandalucia/espacios/wildquivir"
+    },
+    {
+      "name": "Active Andalucía",
+      "province": "Córdoba",
+      "place": "Embalse de La Breña II",
+      "tags": "Kayak · Paddle surf",
+      "url": "https://activeandalucia.es/actividades-acuaticas-en-cordoba/",
+      "desc": "Su catálogo incluye kayak y otros deportes acuáticos en el embalse."
+    },
+    {
+      "name": "Hornitural",
+      "province": "Córdoba",
+      "place": "Hornachuelos",
+      "tags": "Naturaleza · Rutas didácticas",
+      "url": "https://turismohornachuelos.es/empresas/hornitural/",
+      "desc": "Ficha publicada por el portal turístico municipal de Hornachuelos."
+    },
+    {
+      "name": "Aventura Ronda",
+      "province": "Málaga",
+      "place": "Ronda",
+      "tags": "Barranquismo · Senderismo · Piragüismo",
+      "url": "https://aventuraronda.com/actividades/",
+      "desc": "Su web describe distintas actividades de turismo activo y multiaventura."
+    },
+    {
+      "name": "Pangea Active Nature",
+      "province": "Málaga",
+      "place": "Ronda",
+      "tags": "Barranquismo · Escalada · Vías ferratas",
+      "url": "https://www.pangeacentral.com/",
+      "desc": "Operador de deportes de aventura con oficina anunciada en Ronda."
+    },
+    {
+      "name": "SierrAventura Ronda",
+      "province": "Málaga",
+      "place": "Serranía de Ronda",
+      "tags": "Multiaventura · Senderismo",
+      "url": "https://sierraventuraronda.com/",
+      "desc": "Su web presenta experiencias de ocio al aire libre en la Serranía."
+    },
+    {
+      "name": "Sportmountain",
+      "province": "Málaga",
+      "place": "Ronda",
+      "tags": "Multiaventura · Montaña",
+      "url": "https://sportmountain.es/quienes-somos/",
+      "desc": "Su web presenta actividades de montaña y aventura mediante guías.",
+      "fallback_url": "https://www.andalucia.org/listing/sport-mountain/9744102/"
+    }
   ]
 }
