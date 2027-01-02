@@ -5,3 +5,5 @@ Cada guía utiliza una foto propia del lugar concreto con autor, enlace y licenc
 Descarga de nuevas fotos: Wikimedia devolvió HTTP 429; solo se integraron las dos imágenes obtenidas correctamente. Completar las restantes verificando ubicación, calidad y derechos.
 
 Segunda tanda: Sierra Nevada y Sierra de Aracena, fotografías comprobadas. HTTP 429 al descargar Cazorla; 14 de 27 guías cubiertas.
+
+Tercera tanda: Cazorla y Sierra Norte de Sevilla. HTTP 429 al descargar El Bosque; 16 de 27 guías cubiertas.
