@@ -7,3 +7,5 @@ Descarga de nuevas fotos: Wikimedia devolvió HTTP 429; solo se integraron las d
 Segunda tanda: Sierra Nevada y Sierra de Aracena, fotografías comprobadas. HTTP 429 al descargar Cazorla; 14 de 27 guías cubiertas.
 
 Tercera tanda: Cazorla y Sierra Norte de Sevilla. HTTP 429 al descargar El Bosque; 16 de 27 guías cubiertas.
+
+Cuarta tanda: La Tiñosa (Cueva del Morrión) y El Bosque (río Majaceite). HTTP 429 al descargar Dílar; 18 de 27 guías cubiertas.
