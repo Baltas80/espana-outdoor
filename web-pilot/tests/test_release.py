@@ -16,8 +16,10 @@ class ReleaseTests(unittest.TestCase):
             out=pathlib.Path(tmp)/"public"
             fixture=pathlib.Path(tmp)/"routes.json"
             fixture.write_text(json.dumps({"routes":[{"id":"pr-mu-57","name":"Ruta de prueba"}],"sources":[{"name":"Fuente de prueba"}]}),encoding="utf-8")
-            release.release(out,env,legacy_catalog_path=fixture,min_legacy_routes=1)
+            release.release(out,env,legacy_catalog_path=fixture,min_legacy_routes=1,expected_legacy_sha256=None)
             self.assertEqual((out/'data'/'routes-catalog.json').read_bytes(),fixture.read_bytes())
+            for page_path in out.rglob("*.html"):
+                self.assertIn('http-equiv="Content-Security-Policy"',page_path.read_text(encoding="utf-8"))
             self.assertIn('id="legacy-route"',(out/'ruta.html').read_text(encoding='utf-8'))
             self.assertTrue((out/'legacy-route.js').exists())
             self.assertIn('mailto:test@example.invalid',(out/'municipios.html').read_text(encoding='utf-8'))
@@ -48,5 +50,17 @@ class ReleaseTests(unittest.TestCase):
             p=pathlib.Path(tmp)/"index.json"
             p.write_text(json.dumps({"routes":[{"id":"a","name":"A"},{"id":"a","name":"B"}],"sources":[{}]}),encoding="utf-8")
             with self.assertRaises(ValueError):
-                read_index(p,1)
+                read_index(p,1,expected_sha256=None)
+    def test_hash_rejects_modified_catalog_even_if_ids_valid(self):
+        from legacy_catalog import read_index
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            p=pathlib.Path(tmp)/"index.json"
+            original=json.dumps({"routes":[{"id":"a","name":"A"}],"sources":[{"name":"Source"}]})
+            p.write_text(original,encoding="utf-8")
+            sha=hashlib.sha256(p.read_bytes()).hexdigest()
+            read_index(p,1,expected_sha256=sha)
+            p.write_text(original.replace('"A"','"B"'),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"integrity"):
+                read_index(p,1,expected_sha256=sha)
 if __name__=="__main__":unittest.main()

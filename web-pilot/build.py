@@ -2,6 +2,7 @@
 """Build a dependency-free static tourism portal. Production remains disabled until legal review."""
 from pathlib import Path
 import json, html, re, shutil, argparse
+from urllib.parse import urlsplit
 ROOT=Path(__file__).parent
 DATA=json.loads((ROOT/'src/catalog.json').read_text(encoding='utf-8'))
 D=ROOT/'dist'
@@ -21,7 +22,14 @@ def photo_credit(key):
     title,author,source,version=PHOTOS[key]
     return f'<span class="photocredit">{esc(title)} · {esc(author)} · <a href="{esc(source)}" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/{version}/" rel="noopener noreferrer">CC BY-SA {esc(version)}</a> (encuadre adaptado).</span>'
 
+CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'self'"
 def esc(v): return html.escape(str(v),quote=True)
+SECURITY_META = '<meta http-equiv="Content-Security-Policy" content="'+esc(CSP)+'"><meta name="referrer" content="no-referrer">'
+def safe_external(url):
+    p=urlsplit(url)
+    if p.scheme != "https" or not p.hostname or p.username or p.password or any(ord(c)<32 for c in url):
+        raise ValueError("Invalid external link")
+    return url
 def slug_ok(s): return bool(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',s))
 def logo():
     return '<span class="logo" aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M4 31 16 11l9 15 6-10 8 15H4Z" stroke="#d7e98d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m11 20 5-9 5 9" stroke="#fff" stroke-width="2"/></svg></span><span>españa<small>OUTDOOR</small></span>'
@@ -37,14 +45,14 @@ def nav():
 def footer():
     return f'<footer class="foot"><div class="wrap footcontent"><div><a class="brand" href="/">{logo()}</a><p>Guías y experiencias al aire libre. Información editorial independiente. Consulta siempre las condiciones del operador y del espacio natural.</p></div><div><a href="/profesionales.html">Profesionales</a><br><a href="/municipios.html">Ayuntamientos y entidades</a><br><a href="/creditos.html">Créditos fotográficos</a><br><a href="/privacidad.html">Privacidad y condiciones de la vista piloto</a><br><a href="/#explorar">Explorar guías</a></div></div></footer>'
 def page(title,desc,body):
-    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="'+esc(desc)+'"><meta name="theme-color" content="#102e27"><title>'+esc(title)+' | España Outdoor</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head><body><a class="skip" href="#main">Saltar al contenido</a>'+nav()+'<main id="main">'+body+'</main>'+footer()+'</body></html>'
+    return '<!doctype html><html lang="es"><head><meta charset="utf-8">'+SECURITY_META+'<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="'+esc(desc)+'"><meta name="theme-color" content="#102e27"><title>'+esc(title)+' | España Outdoor</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head><body><a class="skip" href="#main">Saltar al contenido</a>'+nav()+'<main id="main">'+body+'</main>'+footer()+'</body></html>'
 def card(g):
     href='/guias/'+g['slug']+'.html'
     hay=' '.join(g[k] for k in ('title','province','place','kind','teaser'))
     return f'<article class="card" data-guide="{esc(hay)}" data-kind="{esc(g["kind"])}" data-province="{esc(g["province"])}"><a class="art" href="{href}" tabindex="-1" aria-hidden="true">{photo(PHOTO_KEYS[g["slug"]])}</a><div class="cardbody"><div class="cardmeta"><span class="tag">{esc(g["kind"])}</span><span>{esc(g["province"])}</span></div><h3><a href="{href}">{esc(g["title"])}</a></h3><p>{esc(g["teaser"])}</p><div class="cardactions"><a class="cardlink" href="{href}" aria-label="Leer guía: {esc(g["title"])}">Ver guía</a><button type="button" class="save-btn" data-save="{esc(g["slug"])}" aria-pressed="false" aria-label="Guardar {esc(g["title"])}">♡ Guardar</button></div><div class="cardcredit"><a href="/creditos.html#{esc(PHOTO_KEYS[g["slug"]])}">Foto: {esc(PHOTOS[PHOTO_KEYS[g["slug"]]][0])}</a></div></div></article>'
 def external(url,label): return f'<a class="btn" href="{esc(url)}" rel="noopener noreferrer">{esc(label)}</a>'
 def guide(g):
-    body=f'<article class="article"><a href="/#explorar" class="crumb">Inicio / Guías</a><div class="cardmeta" style="margin-top:22px"><span class="tag">{esc(g["kind"])}</span><span>{esc(g["province"])} · {esc(g["place"])}</span></div><h1>{esc(g["title"])}</h1><p class="reading">{esc(g["teaser"])}</p><figure class="guide-photo"><div class="art">{photo(PHOTO_KEYS[g["slug"]],True)}</div><figcaption>{photo_credit(PHOTO_KEYS[g["slug"]])}<br>Fotografía del lugar o entorno regional, no representa el trazado.</figcaption></figure><div class="planbox"><b>Tipo de plan:</b> {esc(g["level"])}<br><b>Información:</b> consulta los datos vigentes en la fuente oficial.</div><p class="reading">{esc(g["lead"])}</p><h2>Cómo preparar tu salida</h2><ol>'+''.join(f'<li>{esc(v)}</li>' for v in g['plan'])+f'</ol><div class="notice"><b>Antes de salir:</b> {esc(g["note"])}</div><h2>Información oficial y reservas</h2><p>No ofrecemos navegación ni garantizamos apertura, plazas, meteorología o accesibilidad. La ficha externa controla la información actual.</p>{external(g["source"],g.get("action","Abrir ficha oficial"))}<div class="source" style="margin-top:20px"><b>Fuente consultada: {esc(DATA["reviewed"])}</b><br><a href="{esc(g["source"])}">{esc(g["source"])}</a></div><h2>Completa el plan</h2><p>Consulta operadores de la zona y prepara tu mochila antes de salir.</p><div class="heroactions"><button type="button" class="btn ghost save-btn" data-save="{esc(g["slug"])}" aria-pressed="false">♡ Guardar guía</button><a class="btn ghost" href="/empresas.html">Ver experiencias</a><a class="btn ghost" href="/equipamiento.html">Lista de equipamiento</a></div></article>'
+    body=f'<article class="article"><a href="/#explorar" class="crumb">Inicio / Guías</a><div class="cardmeta guide-cardmeta"><span class="tag">{esc(g["kind"])}</span><span>{esc(g["province"])} · {esc(g["place"])}</span></div><h1>{esc(g["title"])}</h1><p class="reading">{esc(g["teaser"])}</p><figure class="guide-photo"><div class="art">{photo(PHOTO_KEYS[g["slug"]],True)}</div><figcaption>{photo_credit(PHOTO_KEYS[g["slug"]])}<br>Fotografía del lugar o entorno regional, no representa el trazado.</figcaption></figure><div class="planbox"><b>Tipo de plan:</b> {esc(g["level"])}<br><b>Información:</b> consulta los datos vigentes en la fuente oficial.</div><p class="reading">{esc(g["lead"])}</p><h2>Cómo preparar tu salida</h2><ol>'+''.join(f'<li>{esc(v)}</li>' for v in g['plan'])+f'</ol><div class="notice"><b>Antes de salir:</b> {esc(g["note"])}</div><h2>Información oficial y reservas</h2><p>No ofrecemos navegación ni garantizamos apertura, plazas, meteorología o accesibilidad. La ficha externa controla la información actual.</p>{external(g["source"],g.get("action","Abrir ficha oficial"))}<div class="source guide-source"><b>Fuente consultada: {esc(DATA["reviewed"])}</b><br><a href="{esc(g["source"])}">{esc(g["source"])}</a></div><h2>Completa el plan</h2><p>Consulta operadores de la zona y prepara tu mochila antes de salir.</p><div class="heroactions"><button type="button" class="btn ghost save-btn" data-save="{esc(g["slug"])}" aria-pressed="false">♡ Guardar guía</button><a class="btn ghost" href="/empresas.html">Ver experiencias</a><a class="btn ghost" href="/equipamiento.html">Lista de equipamiento</a></div></article>'
     return page(g['title'],g['teaser'],body)
 def operator(o):
     return f'<article class="operator" data-operator="{esc(o["name"])} {esc(o["tags"])} {esc(o["place"])}" data-op-province="{esc(o["province"])}"><div class="cardmeta"><span class="tag">{esc(o["province"])}</span><span>{esc(o["place"])}</span></div><h3>{esc(o["name"])}</h3><b>{esc(o["tags"])}</b><p>{esc(o["desc"])}</p><a class="btn ghost" href="{esc(o["url"])}" rel="noopener noreferrer" aria-label="Consultar web de {esc(o["name"])}">Consultar web</a></article>'
@@ -56,7 +64,8 @@ def main():
     if len({g['slug'] for g in GUIDES})!=len(GUIDES):raise ValueError('Duplicate slug')
     for g in GUIDES:
         assert slug_ok(g['slug']),g['slug']
-        assert g['source'].startswith('https://')
+        safe_external(g['source'])
+    for o in OPS: safe_external(o['url'])
     D.mkdir(exist_ok=True)
     (D/'assets').mkdir(exist_ok=True)
     for name in ('site.css','site.js'):shutil.copyfile(ROOT/'src'/name,D/'assets'/name)
@@ -107,6 +116,6 @@ def main():
     write('privacidad.html',page('Privacidad y condiciones del piloto','Información de la versión privada de validación.',privacy))
     write('404.html',page('Página no encontrada','Regresa al catálogo de guías.','<article class="article"><h1>No encontramos ese camino.</h1><p>Vuelve al catálogo y elige una nueva escapada.</p><a class="btn" href="/">Volver al inicio</a></article>'))
     write('robots.txt','User-agent: *\nDisallow: /\n')
-    write('_headers','/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
+    write('_headers','/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Content-Security-Policy: '+CSP+"; frame-ancestors 'none'\n")
     print(f'Build: {len(GUIDES)} guides, {len(OPS)} editorial operator listings, {len(list(D.rglob("*.html")))} HTML pages')
 if __name__=='__main__':main()

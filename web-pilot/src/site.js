@@ -43,7 +43,7 @@ const requestBtn=document.querySelector('#downloadRequest');
 if(requestBtn)requestBtn.addEventListener('click',()=>{
  const name=document.querySelector('#requestName').value.trim(),web=document.querySelector('#requestWeb').value.trim(),town=document.querySelector('#requestTown').value.trim(),plan=document.querySelector('#requestPlan').value,st=document.querySelector('#requestStatus');
  if(!name||!town){st.textContent='Introduce el nombre y el municipio para preparar el borrador.';(name?document.querySelector('#requestTown'):document.querySelector('#requestName')).focus();return;}
- if(web){try{const u=new URL(web);if(!['http:','https:'].includes(u.protocol))throw new Error()}catch{st.textContent='Introduce una web válida que comience por https://.';document.querySelector('#requestWeb').focus();return;}}
+ if(web){try{const u=new URL(web);if(u.protocol!=='https:'||u.username||u.password)throw new Error()}catch{st.textContent='Introduce una web válida que comience por https://.';document.querySelector('#requestWeb').focus();return;}}
  const content=['Solicitud de información · España Outdoor','', 'Nombre: '+name,'Web: '+(web||'No facilitada'),'Municipio/provincia: '+town,'Interés: '+plan,'','Borrador local. No constituye contratación ni consentimiento enviado a España Outdoor.'].join('\n');
  const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='solicitud-espana-outdoor.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);st.textContent='Borrador descargado. No se ha remitido ningún dato.';
 });

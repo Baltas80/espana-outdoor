@@ -1,0 +1,9 @@
+# Web security baseline
+
+Verified 2027-01-02: HTTPS 200 on published pages; HTTP redirects to HTTPS, HSTS present. Current GitHub Pages responses do not carry CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy or Permissions-Policy headers. The static hosting ignores portable _headers; do not report them as live headers on GitHub Pages.
+
+The site uses only first-party static scripts/styles/photos/data and no server-side accounts, databases, payment forms, trackers or embedded third-party JavaScript. Strict meta CSP and no-referrer policy constrain browser resources and block inline scripts/styles, plugins, frames and form submission. The portable _headers additionally defines CSP frame-ancestors, permissions and MIME protections for a host that supports custom HTTP headers. Meta cannot enforce frame-ancestors (MDN/W3C); this limitation remains at GitHub Pages.
+
+The old 4,588-route public index is pinned by SHA-256, verified identical before and after initial cutover. Production fails closed if it changes; a curated refresh needs an independently reviewed new fingerprint. Do not copy approved legal identity into public source, logs, commercial CRM, or test data.
+
+Before activating commercial campaigns or payments, move the public host to commercial-compatible hosting with configurable security headers/WAF. GitHub explicitly restricts free Pages hosting for running an online business, so the current information-only/no-transaction pilot must not become an active storefront there. A Cloudflare staging deployment is a candidate; verify applicable terms and owner authorization before changing DNS, and preserve mail-routing records. [GitHub Pages terms](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features) · [Cloudflare headers](https://developers.cloudflare.com/pages/configuration/headers/) · [CSP guidance](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP).

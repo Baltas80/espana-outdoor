@@ -16,3 +16,6 @@
 @media(max-width:700px){.hero .heroin.wrap{padding-top:38px;padding-bottom:32px}.hero h1{font-size:clamp(2.85rem,12vw,3.8rem)}.heroart{height:250px}.ribbon .wrap{padding-top:8px;padding-bottom:8px}}
 .mun-record{border:1px solid var(--line);border-radius:11px;padding:14px;background:#fff}.mun-record h3{margin:0 0 3px;line-height:1.2}.mun-record p{margin:0;color:var(--muted);font-size:.87rem}
 
+
+/* Guide spacing: keep styling in the same-origin stylesheet for strict CSP. */
+.guide-cardmeta{margin-top:22px}.guide-source{margin-top:20px}

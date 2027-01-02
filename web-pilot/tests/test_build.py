@@ -9,7 +9,35 @@ class Links(HTMLParser):
         if 'id' in a:self.ids.append(a['id'])
         for key in ('href','src'):
             if key in a:self.urls.append(a[key])
+class SecurityMarkup(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.csp=[]
+        self.referrer=[]
+        self.violations=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="meta":
+            if a.get("http-equiv","").lower()=="content-security-policy":self.csp.append(a.get("content",""))
+            if a.get("name")=="referrer":self.referrer.append(a.get("content",""))
+        if tag in {"iframe","object","embed","form","base","style"}:self.violations.append(tag)
+        if "style" in a or any(k.lower().startswith("on") for k in a):self.violations.append("inline")
+        if tag=="script" and not a.get("src","").startswith("/"):self.violations.append("script")
+        for key in ("src","href"):
+            if key in a and a[key].lower().startswith(("javascript:","http:","//")):self.violations.append("unsafe URL")
+
 class Tests(unittest.TestCase):
+    def test_security_markup(self):
+        for f in DIST.rglob("*.html"):
+            p=SecurityMarkup();p.feed(f.read_text(encoding="utf-8"))
+            self.assertEqual(p.violations,[],f)
+            self.assertEqual(len(p.csp),1,f)
+            for expected in ("default-src 'none'","script-src 'self'","object-src 'none'","form-action 'none'","base-uri 'none'"):
+                self.assertIn(expected,p.csp[0],f)
+            self.assertNotIn("unsafe-inline",p.csp[0],f)
+            self.assertNotIn("unsafe-eval",p.csp[0],f)
+            self.assertEqual(p.referrer,["no-referrer"],f)
+        self.assertIn("X-Frame-Options: DENY",(DIST/"_headers").read_text(encoding="utf-8"))
     def test_inventory(self):
         data=json.loads((ROOT/'src/catalog.json').read_text(encoding='utf-8'))
         self.assertEqual(len(data['guides']),15)
