@@ -1,3 +1,4 @@
 Approved public commercial pilot release, 2027-01-02.
 Verified web-only environment configuration. Preserve legacy site and mobile application.
 2027-01-02 security update: validated strict CSP, referrer policy and pinned legacy catalogue integrity.
+2027-01-02 editorial expansion: eight Andalusian provinces, 18,326 official directory records, 27 guides; validated build and tests. Preserve existing domain and route links pending hosting migration.
