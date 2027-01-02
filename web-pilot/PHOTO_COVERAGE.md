@@ -11,3 +11,5 @@ Tercera tanda: Cazorla y Sierra Norte de Sevilla. HTTP 429 al descargar El Bosqu
 Cuarta tanda: La Tiñosa (Cueva del Morrión) y El Bosque (río Majaceite). HTTP 429 al descargar Dílar; 18 de 27 guías cubiertas.
 
 Quinta tanda: Valle del Dílar y Jardín Botánico Torre del Vinagre. HTTP 429 al descargar El Robledo; 20 de 27 guías cubiertas.
+
+Sexta tanda: Jardín Botánico El Robledo y mirador El Cochino (sendero El Cerrado). HTTP 429 al descargar El Laderón; 22 de 27 guías cubiertas.
