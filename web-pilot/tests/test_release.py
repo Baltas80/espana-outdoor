@@ -3,6 +3,7 @@ import sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import release
+import cloudflare_release
 import check_pages_policy
 class ReleaseTests(unittest.TestCase):
     def test_requires_explicit_legal_and_contact_review(self):
@@ -37,6 +38,23 @@ class ReleaseTests(unittest.TestCase):
             self.assertNotIn('Example Test Only',(ROOT/'dist'/'index.html').read_text(encoding='utf-8'))
             tree=ET.parse(out/'sitemap.xml')
             self.assertTrue(all(x.text.startswith('https://espanaoutdoor.es/') for x in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')))
+    def test_cloudflare_production_guard_and_hosting_notice(self):
+        env={"EO_LEGAL_NAME":"Example Test Only","EO_LEGAL_TAX_ID":"TEST000000","EO_LEGAL_ADDRESS":"Synthetic address for test, Spain","EO_CONTACT_EMAIL":"test@example.invalid","EO_LEGAL_APPROVED":"yes","EO_CONTACT_VERIFIED":"yes"}
+        self.assertIn("GitHub Pages", release.render_legal(release.load_config(env))["privacidad.html"])
+        with self.assertRaises(ValueError):
+            cloudflare_release.cloudflare_environment(env)
+        env=dict(env, CF_PAGES="1", CF_PAGES_BRANCH="web/pilot-2027")
+        with self.assertRaises(ValueError):
+            cloudflare_release.cloudflare_environment(env)
+        env["EO_CF_PRODUCTION_APPROVED"]="yes"
+        cfg=release.load_config(cloudflare_release.cloudflare_environment(env))
+        privacy=release.render_legal(cfg)["privacidad.html"]
+        self.assertIn("Cloudflare Pages",privacy)
+        self.assertNotIn("GitHub Pages",privacy)
+        with self.assertRaises(ValueError):
+            cloudflare_release.cloudflare_environment(dict(env, CF_PAGES_BRANCH="main"))
+        with self.assertRaises(ValueError):
+            release.load_config(dict(env, EO_HOST_PROVIDER="unverified"))
     def test_exact_pages_branch_rule(self):
         env={"deployment_branch_policy":{"custom_branch_policies":True,"protected_branches":False}}
         correct={"total_count":1,"branch_policies":[{"name":"web/pilot-2027","type":"branch"}]}
