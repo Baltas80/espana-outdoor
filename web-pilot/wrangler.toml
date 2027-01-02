@@ -1,0 +1,4 @@
+# Independent static website only; leave root/mobile configuration untouched.
+name = "espana-outdoor-web"
+compatibility_date = "2027-01-02"
+pages_build_output_dir = "./cf-stage"
