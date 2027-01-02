@@ -139,12 +139,16 @@ def release(output, env=None, *, legacy_catalog_path=None, min_legacy_routes=leg
         index_pages=[]
         for f in sorted(target.rglob("*.html")):
             rel=f.relative_to(target).as_posix()
-            is_index=rel not in LEGACY and rel!="404.html"
+            is_legal=rel in {"aviso-legal.html", "privacidad.html"}
+            is_index=rel not in LEGACY and rel!="404.html" and not is_legal
             canonical_path = "/" if rel=="index.html" else "/"+rel
             if cfg["hosting"] == "cloudflare" and canonical_path.endswith(".html"):
                 canonical_path = canonical_path[:-5]  # Pages canonicalizes .html to the clean URL.
             canonical=ORIGIN+canonical_path
             s=f.read_text(encoding="utf-8")
+            if is_legal:
+                # Preserve public access and allow crawlers to discover the noindex directive.
+                s=replace_once(s,'<meta name="robots" content="noindex,nofollow">',f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{canonical}">')
             if is_index:
                 s=replace_once(s,'<meta name="robots" content="noindex,nofollow">',f'<meta name="robots" content="index,follow"><link rel="canonical" href="{canonical}">')
                 index_pages.append(canonical)
@@ -152,11 +156,14 @@ def release(output, env=None, *, legacy_catalog_path=None, min_legacy_routes=leg
                 desc_match=re.search(r'<meta name="description" content="([^"]*)">',s)
                 title=title_match.group(1) if title_match else "España Outdoor"
                 desc=desc_match.group(1) if desc_match else "Descubre Andalucía"
-                image="caminito"
+                image="zuheros" if rel=="index.html" else None
                 if rel.startswith("guias/"):
                     slug=Path(rel).stem
-                    if build.PHOTO_KEYS.get(slug) in build.PHOTOS:image=build.PHOTO_KEYS[slug]
-                social=f'<meta property="og:type" content="{"article" if rel.startswith("guias/") else "website"}"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="España Outdoor"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{ORIGIN}/assets/photos/{image}.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{ORIGIN}/assets/photos/{image}.jpg">'
+                    if build.PHOTO_KEYS.get(slug) in build.PHOTOS:
+                        image=build.PHOTO_KEYS[slug]
+                image_tags=(f'<meta property="og:image" content="{ORIGIN}/assets/photos/{image}.jpg"><meta name="twitter:image" content="{ORIGIN}/assets/photos/{image}.jpg">' if image else "")
+                card="summary_large_image" if image else "summary"
+                social=f'<meta property="og:type" content="{"article" if rel.startswith("guias/") else "website"}"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="España Outdoor"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{canonical}"><meta name="twitter:card" content="{card}"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}">{image_tags}'
                 s=replace_once(s,"</head>",social+"</head>")
             s=replace_once(s,'<a href="/privacidad.html">Privacidad y condiciones de la vista piloto</a>', '<a href="/contacto.html">Contacto</a><br><a href="/aviso-legal.html">Aviso legal</a><br><a href="/privacidad.html">Privacidad</a>')
             if cfg["hosting"]=="cloudflare":

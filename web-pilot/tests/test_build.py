@@ -128,6 +128,8 @@ class Tests(unittest.TestCase):
         import build
         keys=list(build.PHOTO_KEYS.values())
         self.assertEqual(len(keys),len(set(keys)))
+        sources=[build.PHOTOS[key][2] for key in keys]
+        self.assertEqual(len(sources),len(set(sources)))
         hashes=[hashlib.sha256((ROOT/'src/photos'/f'{key}.jpg').read_bytes()).hexdigest() for key in keys]
         self.assertEqual(len(hashes),len(set(hashes)))
         for g in build.GUIDES:

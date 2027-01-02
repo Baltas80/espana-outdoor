@@ -38,6 +38,24 @@ class ReleaseTests(unittest.TestCase):
             self.assertNotIn('Example Test Only',(ROOT/'dist'/'index.html').read_text(encoding='utf-8'))
             tree=ET.parse(out/'sitemap.xml')
             self.assertTrue(all(x.text.startswith('https://espanaoutdoor.es/') for x in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')))
+            urls={x.text for x in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+            for name in ('aviso-legal.html','privacidad.html'):
+                doc=(out/name).read_text(encoding='utf-8')
+                self.assertIn('content="noindex,follow"',doc)
+                self.assertNotIn('https://espanaoutdoor.es/'+name,urls)
+                self.assertNotIn('property="og:image"',doc)
+                self.assertIn('href="/'+name+'"',(out/'index.html').read_text(encoding='utf-8'))
+            for g in release.build.GUIDES:
+                slug=g['slug']
+                doc=(out/'guias'/f'{slug}.html').read_text(encoding='utf-8')
+                key=release.build.PHOTO_KEYS.get(slug)
+                if key:
+                    self.assertIn(f'property="og:image" content="https://espanaoutdoor.es/assets/photos/{key}.jpg"',doc)
+                else:
+                    self.assertNotIn('property="og:image"',doc)
+                    self.assertNotIn('name="twitter:image"',doc)
+                    self.assertIn('name="twitter:card" content="summary"',doc)
+
     def test_cloudflare_production_guard_and_hosting_notice(self):
         env={"EO_LEGAL_NAME":"Example Test Only","EO_LEGAL_TAX_ID":"TEST000000","EO_LEGAL_ADDRESS":"Synthetic address for test, Spain","EO_CONTACT_EMAIL":"test@example.invalid","EO_LEGAL_APPROVED":"yes","EO_CONTACT_VERIFIED":"yes"}
         self.assertIn("GitHub Pages", release.render_legal(release.load_config(env))["privacidad.html"])
