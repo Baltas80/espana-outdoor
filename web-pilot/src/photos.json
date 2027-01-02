@@ -166,5 +166,17 @@
     "Camino a Gaia",
     "https://commons.wikimedia.org/wiki/File:Amanita_Muscaria_premio_Bolo_2006_Parque_Natural_de_la_Sierra_de_Carde%C3%B1a_y_Montoro.jpg",
     "4.0"
+  ],
+  "piedra-gorda": [
+    "Ortofotografía PNOA del extremo del Camino de la Piedra Gorda, Cardeña (vista aérea, no del afloramiento)",
+    "PNOA © Sistema Cartográfico Nacional (IGN/CNIG)",
+    "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG%3A4326&BBOX=-4.28722354%2C38.30718082%2C-4.27920979%2C38.31189696&WIDTH=1280&HEIGHT=960&FORMAT=image%2Fjpeg",
+    "4.0"
+  ],
+  "yunquera-sauces": [
+    "Ortofotografía PNOA del área recreativa Los Sauces, final del sendero desde Yunquera (vista aérea)",
+    "PNOA © Sistema Cartográfico Nacional (IGN/CNIG)",
+    "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG%3A4326&BBOX=-4.98317494%2C36.74528511%2C-4.97756950%2C36.74865378&WIDTH=1280&HEIGHT=960&FORMAT=image%2Fjpeg",
+    "4.0"
   ]
 }

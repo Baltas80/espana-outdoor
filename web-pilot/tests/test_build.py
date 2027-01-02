@@ -120,8 +120,11 @@ class Tests(unittest.TestCase):
             self.assertTrue(src.read_bytes().startswith(b'\xff\xd8'))
             self.assertGreater(src.stat().st_size,10000)
             self.assertEqual(src.read_bytes(),(DIST/'assets/photos'/f'{slug}.jpg').read_bytes())
-            self.assertTrue(meta[1] and meta[2].startswith('https://commons.wikimedia.org/'))
+            self.assertTrue(meta[1] and meta[2].startswith(('https://commons.wikimedia.org/','https://www.ign.es/wms-inspire/pnoa-ma?')))
             self.assertIn(f'id="{slug}"',credits)
+            if meta[2].startswith('https://www.ign.es/wms-inspire/pnoa-ma?'):
+                self.assertIn('creativecommons.org/licenses/by/4.0/',credits)
+                self.assertIn('Ortofotografía PNOA',meta[0])
     def test_guide_photo_integrity(self):
         import sys,hashlib
         sys.path.insert(0,str(ROOT))
@@ -137,6 +140,7 @@ class Tests(unittest.TestCase):
             key=build.PHOTO_KEYS.get(g['slug'])
             if key:
                 self.assertIn(f'/assets/photos/{key}.jpg',markup)
+                if build.is_aerial_photo(key):self.assertIn('Vista aérea oficial',markup)
             else:
                 self.assertIn('photo-pending',markup)
                 self.assertNotIn('<img',markup)
