@@ -1,0 +1,5 @@
+# Fotografía editorial de destinos
+
+Cada guía utiliza una foto propia del lugar concreto con autor, enlace y licencia comercial compatible. Las fichas sin evidencia suficiente quedan sin fotografía, con una indicación explícita. No se repiten imágenes en la portada ni se usan ilustraciones para simular lugares reales.
+
+Descarga de nuevas fotos: Wikimedia devolvió HTTP 429; solo se integraron las dos imágenes obtenidas correctamente. Completar las restantes verificando ubicación, calidad y derechos.

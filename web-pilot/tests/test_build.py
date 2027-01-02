@@ -113,12 +113,33 @@ class Tests(unittest.TestCase):
         self.assertTrue((DIST/'assets/municipalities.json').is_file())
     def test_photo_licenses_and_build(self):
         photos=json.loads((ROOT/'src/photos.json').read_text(encoding='utf-8-sig'))
-        self.assertEqual(len(photos),13)
+        self.assertGreaterEqual(len(photos),13)
         credits=(DIST/'creditos.html').read_text(encoding='utf-8')
         for slug,meta in photos.items():
             src=ROOT/'src/photos'/f'{slug}.jpg'
             self.assertTrue(src.read_bytes().startswith(b'\xff\xd8'))
+            self.assertGreater(src.stat().st_size,10000)
             self.assertEqual(src.read_bytes(),(DIST/'assets/photos'/f'{slug}.jpg').read_bytes())
             self.assertTrue(meta[1] and meta[2].startswith('https://commons.wikimedia.org/'))
             self.assertIn(f'id="{slug}"',credits)
+    def test_guide_photo_integrity(self):
+        import sys,hashlib
+        sys.path.insert(0,str(ROOT))
+        import build
+        keys=list(build.PHOTO_KEYS.values())
+        self.assertEqual(len(keys),len(set(keys)))
+        hashes=[hashlib.sha256((ROOT/'src/photos'/f'{key}.jpg').read_bytes()).hexdigest() for key in keys]
+        self.assertEqual(len(hashes),len(set(hashes)))
+        for g in build.GUIDES:
+            markup=build.guide_art(g)
+            key=build.PHOTO_KEYS.get(g['slug'])
+            if key:
+                self.assertIn(f'/assets/photos/{key}.jpg',markup)
+            else:
+                self.assertIn('photo-pending',markup)
+                self.assertNotIn('<img',markup)
+                self.assertNotIn('<svg',markup)
+        home=(DIST/'index.html').read_text(encoding='utf-8')
+        images=re.findall(r'<img[^>]+src="(/assets/photos/[^"]+)"',home)
+        self.assertEqual(len(images),len(set(images)),images)
 if __name__=='__main__':unittest.main()

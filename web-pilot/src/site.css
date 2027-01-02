@@ -109,3 +109,6 @@
 }
 @media(max-width:360px){.destination-grid{grid-template-columns:1fr}.destination-grid .tile-photo{min-height:175px}.hero h1{font-size:2.55rem}}
 @media(max-width:1080px){html:not(.js) .nav{position:relative}html:not(.js) .navin{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}html:not(.js) .menu{display:none}html:not(.js) .links{display:flex!important;position:static;flex-wrap:wrap;flex:1 1 100%;gap:2px;box-shadow:none;padding:0}}
+
+/* Photographic integrity: no stock images or illustrated substitutes. */
+.photo-pending{display:grid;place-items:center;height:100%;padding:20px;text-align:center;background:#e6ece3;color:#465951;font-size:.81rem;font-weight:650}.photo-pending span{max-width:210px;border-bottom:1px solid #aebfb0;padding-bottom:7px}.tile-province{min-height:180px;padding:20px;background:#164b3c}.tile-province h3{font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.05}.tile-province p{font-size:.9rem;line-height:1.45;margin:10px 0}.tile-province:hover{background:#20614e}.tile-province .cardlink{font-size:.85rem}@media(max-width:600px){.tile-province{min-height:165px;padding:14px}}
