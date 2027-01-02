@@ -12,7 +12,7 @@ class EditorialPreviewTests(unittest.TestCase):
             out=editorial_preview.editorial(Path(tmp)/"editorial")
             self.assertTrue((out/"assets/rta-directory.json").is_file())
             self.assertTrue((out/"assets/municipalities.json").is_file())
-            self.assertEqual(len(list((out/"guias").glob("*.html"))),15)
+            self.assertEqual(len(list((out/"guias").glob("*.html"))),27)
             self.assertIn("Disallow: /",(out/"robots.txt").read_text(encoding="utf-8"))
             for f in out.rglob("*.html"):
                 s=f.read_text(encoding="utf-8")

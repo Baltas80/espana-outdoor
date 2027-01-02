@@ -7,10 +7,10 @@ import json,time,sys
 ROOT=Path(__file__).resolve().parent
 BASE="https://datos.juntadeandalucia.es/api/v0/openrta/search"
 CATEGORIES=["Casa rural","Complejo turístico rural","Campamento de turismo","Empresa de turismo activo","Oficina de turismo","Punto de información turística","Vivienda turística de alojamiento rural","EC. Turismo ecológico","Agencia de viajes","AIAT. Actividades deportivas","AIAT. Ocio, entretenimiento y esparcimiento","AIAT. Transporte turístico, autobuses, coches de caballo, alquiler de bicicletas u otros","REST. Restauración y catering turístico"]
-PROVINCES=["CÓRDOBA","MÁLAGA"]
+PROVINCES=["ALMERÍA","CÁDIZ","CÓRDOBA","GRANADA","HUELVA","JAÉN","MÁLAGA","SEVILLA"]
 def fetch(category,province="-",size=0):
     q={"id":"-","object_type":category,"category":"-","group":"-","modality":"-","province":province,"municipality":"-","order_by":"name","mode":"ASC","format":"json","size":size}
-    req=Request(BASE+"?"+urlencode(q),headers={"User-Agent":"EspanaOutdoorWeb/1.0; public-data directory pilot","Accept":"application/json"})
+    req=Request(BASE+"?"+urlencode(q),headers={"User-Agent":"EspanaOutdoorWeb/1.0; public-data directory","Accept":"application/json"})
     with urlopen(req,timeout=60) as response:
         return json.load(response)
 def clean_large(category):
@@ -74,14 +74,20 @@ def main():
                     records.append(record);seen.add(record["registration"])
             print(category,[(x["province"],x["returned"],x["eligible"]) for x in partial],flush=True)
         time.sleep(.8)
+    expected={(province.title(),category) for province in PROVINCES for category in CATEGORIES}
+    if {(row['province'],row['category']) for row in report} != expected:raise SystemExit('Incomplete province/category coverage')
     if not records: raise SystemExit("No complete public records; refusing to replace previous snapshot")
-    result={"source":"https://www.juntadeandalucia.es/datosabiertos/portal/dataset/openrta","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","retrieved":datetime.now(timezone.utc).isoformat(),"coverage":report,"records":records,"scope":"Córdoba y Málaga, categorías seleccionadas; no incluye personas físicas de guía individual ni datos personales de contacto"}
+    result={"source":"https://www.juntadeandalucia.es/datosabiertos/portal/dataset/openrta","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","retrieved":datetime.now(timezone.utc).isoformat(),"coverage":report,"records":records,"scope":"Andalucía, ocho provincias y categorías seleccionadas; no incluye personas físicas de guía individual ni datos personales de contacto"}
     out=ROOT/"src"/"rta-directory.json"
     if out.exists():
         previous=json.loads(out.read_text(encoding="utf-8"))
         if any(c["status"]!="complete" for c in report) and previous["records"]:
             raise SystemExit("Partial refresh refused; previous snapshot preserved")
-    out.write_text(json.dumps(result,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+    if any(c['status']!='complete' for c in report):raise SystemExit('Incomplete refresh refused')
+    if sum(c['eligible'] for c in report)!=len(records):raise SystemExit('Duplicate registration across province/category subsets; review before publishing')
+    temp=out.with_suffix('.json.tmp')
+    temp.write_text(json.dumps(result,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+    temp.replace(out)
     print("Public, deduplicated directory records:",len(records),flush=True)
 if __name__=="__main__":main()
 

@@ -19,3 +19,7 @@
 
 /* Guide spacing: keep styling in the same-origin stylesheet for strict CSP. */
 .guide-cardmeta{margin-top:22px}.guide-source{margin-top:20px}
+
+.destination-grid .tile-photo svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.destination-credit{font-size:.75rem;align-self:flex-end}.destination-grid .tile-photo{min-height:240px}
+
+.coverage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px 18px;list-style:none;padding:0}.coverage-grid a{color:var(--green);font-weight:750}

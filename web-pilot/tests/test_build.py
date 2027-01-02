@@ -2,6 +2,8 @@ import unittest, json, re, pathlib
 from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 DIST=ROOT/'dist'
+PROVINCES={'Almería','Cádiz','Córdoba','Granada','Huelva','Jaén','Málaga','Sevilla'}
+ANDALUCIA={'04':103,'11':45,'14':77,'18':174,'21':80,'23':97,'29':103,'41':106}
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.urls=[];self.ids=[]
     def handle_starttag(self,tag,attrs):
@@ -40,10 +42,10 @@ class Tests(unittest.TestCase):
         self.assertIn("X-Frame-Options: DENY",(DIST/"_headers").read_text(encoding="utf-8"))
     def test_inventory(self):
         data=json.loads((ROOT/'src/catalog.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(data['guides']),15)
-        self.assertEqual(len({x['slug'] for x in data['guides']}),15)
+        self.assertEqual(len(data['guides']),27)
+        self.assertEqual(len({x['slug'] for x in data['guides']}),27)
         self.assertEqual(len(data['operators']),8)
-        self.assertEqual({x['province'] for x in data['guides']},{'Córdoba','Málaga'})
+        self.assertEqual({x['province'] for x in data['guides']},PROVINCES)
         for x in data['guides']:
             self.assertTrue(x['source'].startswith('https://'))
             self.assertTrue((DIST/'guias'/f'{x["slug"]}.html').exists())
@@ -61,8 +63,14 @@ class Tests(unittest.TestCase):
             self.assertIn('noindex,nofollow',f.read_text(encoding='utf-8'),f)
         self.assertIn('Disallow: /',(DIST/'robots.txt').read_text(encoding='utf-8'))
         index=(DIST/'index.html').read_text(encoding='utf-8')
-        self.assertEqual(index.count('data-guide='),15)
+        self.assertEqual(index.count('data-guide='),27)
         self.assertIn('id="guideSearch"',index)
+        for p in PROVINCES:
+            self.assertIn(f'<option>{p}</option>',index)
+            self.assertIn(f'<h3>{p}</h3>',index)
+        rural=(DIST/'turismo-rural.html').read_text(encoding='utf-8')
+        for p in PROVINCES:self.assertIn(f'<option>{p}</option>',rural)
+        self.assertIn('Andalucía (8 provincias)',(DIST/'municipios.html').read_text(encoding='utf-8'))
     def test_no_sensitive_integrations(self):
         for f in DIST.rglob('*.html'):
             self.assertNotIn('<form',f.read_text(encoding='utf-8'))
@@ -70,12 +78,20 @@ class Tests(unittest.TestCase):
     def test_public_directory(self):
         data=json.loads((ROOT/'src/rta-directory.json').read_text(encoding='utf-8'))
         records=data['records']
-        self.assertGreater(len(records),6000)
+        self.assertGreater(len(records),18000)
         self.assertEqual(len({r['registration'] for r in records}),len(records))
         self.assertEqual({k for r in records for k in r},{'name','registration','municipality','province','category'})
-        self.assertEqual({r['province'] for r in records},{'Córdoba','Málaga'})
-        self.assertEqual(len(data['coverage']),26)
+        self.assertEqual({r['province'] for r in records},PROVINCES)
+        self.assertEqual(len(data['coverage']),104)
         self.assertTrue(all(x['status']=='complete' for x in data['coverage']))
+        self.assertEqual(len({(r['province'],r['category']) for r in data['coverage']}),104)
+        self.assertEqual({r['province'] for r in data['coverage']},PROVINCES)
+        self.assertEqual(len({r['category'] for r in data['coverage']}),13)
+        from collections import Counter
+        counts=Counter((r['province'],r['category']) for r in records)
+        for row in data['coverage']:
+            self.assertEqual(counts[(row['province'],row['category'])],row['eligible'])
+            self.assertLessEqual(row['eligible'],row['returned'])
         self.assertEqual(sum(r['eligible'] for r in data['coverage']),len(records))
         self.assertTrue((DIST/'assets/rta-directory.json').is_file())
     def test_municipalities(self):
@@ -85,6 +101,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(len({r['code'] for r in rows}),len(rows))
         self.assertEqual(sum(r['province']=='14' for r in rows),77)
         self.assertEqual(sum(r['province']=='29' for r in rows),103)
+        for code,n in ANDALUCIA.items():self.assertEqual(sum(r['province']==code for r in rows),n)
+        self.assertEqual(sum(ANDALUCIA.values()),785)
         self.assertEqual({r['province'] for r in rows},{f'{i:02}' for i in range(1,53)})
         self.assertTrue((DIST/'assets/municipalities.json').is_file())
     def test_photo_licenses_and_build(self):
